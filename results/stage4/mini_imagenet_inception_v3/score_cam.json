@@ -1,0 +1,35 @@
+{
+  "dataset": "mini_imagenet",
+  "backbone": "inception_v3",
+  "method": "Score-CAM",
+  "norm_convention": "ReLU_before_minmax_01",
+  "n_images": 2000,
+  "tpam_acc": 96.91666666666667,
+  "wall_sec": 5936.3,
+  "raw_csv": "results/stage4/mini_imagenet_inception_v3/raw_per_image/score_cam.csv",
+  "timestamp": "2026-12-22T11:33:49",
+  "AD": {
+    "mean": 0.6419,
+    "sd_5fold": 0.2988,
+    "se": 0.1641,
+    "n": 2000
+  },
+  "AI": {
+    "mean": 15.0,
+    "sd_5fold": 2.9155,
+    "se": 0.7986,
+    "n": 2000
+  },
+  "Ins": {
+    "mean": 77.7893,
+    "sd_5fold": 2.683,
+    "se": 0.3817,
+    "n": 2000
+  },
+  "Del": {
+    "mean": 36.0692,
+    "sd_5fold": 0.9096,
+    "se": 0.5144,
+    "n": 2000
+  }
+}

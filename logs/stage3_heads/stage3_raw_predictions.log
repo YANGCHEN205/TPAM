@@ -1,0 +1,14 @@
+[2026-12-22 09:42:28] cub200        | vgg16          | Linear=61.53% (3565/5794) | V-TPAM=60.32% (3495/5794) (14.2s) -> /root/autodl-tmp/tpam_repro/results/stage3/raw_predictions/cub200_vgg16_preds.csv
+[2026-12-22 09:42:42] cub200        | inception_v3   | Linear=63.70% (3691/5794) | V-TPAM=62.13% (3600/5794) (13.9s) -> /root/autodl-tmp/tpam_repro/results/stage3/raw_predictions/cub200_inception_v3_preds.csv
+[2026-12-22 09:43:01] cub200        | convnext_t     | Linear=72.20% (4183/5794) | V-TPAM=73.37% (4251/5794) (19.0s) -> /root/autodl-tmp/tpam_repro/results/stage3/raw_predictions/cub200_convnext_t_preds.csv
+[2026-12-22 09:43:20] cub200        | convnext_s     | Linear=72.26% (4187/5794) | V-TPAM=74.40% (4311/5794) (18.5s) -> /root/autodl-tmp/tpam_repro/results/stage3/raw_predictions/cub200_convnext_s_preds.csv
+[2026-12-22 09:43:31] cub200        | mobilenet_v2   | Linear=62.58% (3626/5794) | V-TPAM=60.96% (3532/5794) (11.5s) -> /root/autodl-tmp/tpam_repro/results/stage3/raw_predictions/cub200_mobilenet_v2_preds.csv
+[2026-12-22 09:43:42] cub200        | mobilenet_v3_l | Linear=64.03% (3710/5794) | V-TPAM=62.36% (3613/5794) (10.5s) -> /root/autodl-tmp/tpam_repro/results/stage3/raw_predictions/cub200_mobilenet_v3_l_preds.csv
+[2026-12-22 09:43:53] cub200        | mobilenet_v3_s | Linear=56.54% (3276/5794) | V-TPAM=54.61% (3164/5794) (11.6s) -> /root/autodl-tmp/tpam_repro/results/stage3/raw_predictions/cub200_mobilenet_v3_s_preds.csv
+[2026-12-22 09:44:26] mini_imagenet | vgg16          | Linear=88.95% (10674/12000) | V-TPAM=88.88% (10666/12000) (33.1s) -> /root/autodl-tmp/tpam_repro/results/stage3/raw_predictions/mini_imagenet_vgg16_preds.csv
+[2026-12-22 09:44:56] mini_imagenet | inception_v3   | Linear=96.92% (11631/12000) | V-TPAM=96.92% (11631/12000) (29.3s) -> /root/autodl-tmp/tpam_repro/results/stage3/raw_predictions/mini_imagenet_inception_v3_preds.csv
+[2026-12-22 09:45:18] mini_imagenet | convnext_t     | Linear=98.44% (11813/12000) | V-TPAM=98.32% (11798/12000) (22.5s) -> /root/autodl-tmp/tpam_repro/results/stage3/raw_predictions/mini_imagenet_convnext_t_preds.csv
+[2026-12-22 09:45:46] mini_imagenet | convnext_s     | Linear=99.05% (11886/12000) | V-TPAM=98.96% (11875/12000) (27.8s) -> /root/autodl-tmp/tpam_repro/results/stage3/raw_predictions/mini_imagenet_convnext_s_preds.csv
+[2026-12-22 09:46:04] mini_imagenet | mobilenet_v2   | Linear=91.22% (10946/12000) | V-TPAM=90.88% (10906/12000) (18.3s) -> /root/autodl-tmp/tpam_repro/results/stage3/raw_predictions/mini_imagenet_mobilenet_v2_preds.csv
+[2026-12-22 09:46:22] mini_imagenet | mobilenet_v3_l | Linear=92.19% (11063/12000) | V-TPAM=91.91% (11029/12000) (18.0s) -> /root/autodl-tmp/tpam_repro/results/stage3/raw_predictions/mini_imagenet_mobilenet_v3_l_preds.csv
+=== STAGE 3 RAW PREDICTIONS EXPORT DONE ===

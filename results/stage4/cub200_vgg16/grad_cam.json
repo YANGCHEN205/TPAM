@@ -1,0 +1,41 @@
+{
+  "dataset": "cub200",
+  "backbone": "vgg16",
+  "method": "Grad-CAM",
+  "norm_convention": "ReLU_before_minmax_01",
+  "n_images": 2000,
+  "tpam_acc": 60.32102174663445,
+  "wall_sec": 191.4,
+  "raw_csv": "results/stage4/cub200_vgg16/raw_per_image/grad_cam.csv",
+  "timestamp": "2026-12-22T09:49:20",
+  "AD": {
+    "mean": 40.0718,
+    "sd_5fold": 3.7416,
+    "se": 0.9194,
+    "n": 2000
+  },
+  "AI": {
+    "mean": 17.8,
+    "sd_5fold": 1.2918,
+    "se": 0.8555,
+    "n": 2000
+  },
+  "Ins": {
+    "mean": 60.3671,
+    "sd_5fold": 3.2126,
+    "se": 0.6396,
+    "n": 2000
+  },
+  "Del": {
+    "mean": 5.3894,
+    "sd_5fold": 0.7138,
+    "se": 0.1487,
+    "n": 2000
+  },
+  "Proportion": {
+    "mean": 65.4721,
+    "sd_5fold": 1.8525,
+    "se": 0.3832,
+    "n": 2000
+  }
+}

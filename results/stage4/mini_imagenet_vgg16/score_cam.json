@@ -1,0 +1,35 @@
+{
+  "dataset": "mini_imagenet",
+  "backbone": "vgg16",
+  "method": "Score-CAM",
+  "norm_convention": "ReLU_before_minmax_01",
+  "n_images": 2000,
+  "tpam_acc": 88.88333333333334,
+  "wall_sec": 2356.8,
+  "raw_csv": "results/stage4/mini_imagenet_vgg16/raw_per_image/score_cam.csv",
+  "timestamp": "2026-12-22T10:42:44",
+  "AD": {
+    "mean": 8.1657,
+    "sd_5fold": 2.4337,
+    "se": 0.5043,
+    "n": 2000
+  },
+  "AI": {
+    "mean": 19.85,
+    "sd_5fold": 3.8754,
+    "se": 0.8921,
+    "n": 2000
+  },
+  "Ins": {
+    "mean": 73.0552,
+    "sd_5fold": 5.5021,
+    "se": 0.5411,
+    "n": 2000
+  },
+  "Del": {
+    "mean": 22.0771,
+    "sd_5fold": 2.8112,
+    "se": 0.3914,
+    "n": 2000
+  }
+}

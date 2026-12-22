@@ -1,0 +1,35 @@
+{
+  "dataset": "mini_imagenet",
+  "backbone": "vgg16",
+  "method": "PI-CAM",
+  "norm_convention": "ReLU_before_minmax_01",
+  "n_images": 2000,
+  "tpam_acc": 88.88333333333334,
+  "wall_sec": 2462.5,
+  "raw_csv": "results/stage4/mini_imagenet_vgg16/raw_per_image/pi_cam.csv",
+  "timestamp": "2026-12-22T11:26:55",
+  "AD": {
+    "mean": 18.0257,
+    "sd_5fold": 5.6557,
+    "se": 0.7402,
+    "n": 2000
+  },
+  "AI": {
+    "mean": 11.3,
+    "sd_5fold": 2.7749,
+    "se": 0.7081,
+    "n": 2000
+  },
+  "Ins": {
+    "mean": 72.7681,
+    "sd_5fold": 6.6481,
+    "se": 0.5636,
+    "n": 2000
+  },
+  "Del": {
+    "mean": 21.0908,
+    "sd_5fold": 2.9255,
+    "se": 0.3739,
+    "n": 2000
+  }
+}

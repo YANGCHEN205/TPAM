@@ -1,0 +1,41 @@
+{
+  "dataset": "cub200",
+  "backbone": "inception_v3",
+  "method": "XGrad-CAM",
+  "norm_convention": "ReLU_before_minmax_01",
+  "n_images": 2000,
+  "tpam_acc": 62.09872281670694,
+  "wall_sec": 137.6,
+  "raw_csv": "results/stage4/cub200_inception_v3/raw_per_image/xgrad_cam.csv",
+  "timestamp": "2026-12-22T09:49:28",
+  "AD": {
+    "mean": 34.6303,
+    "sd_5fold": 4.1955,
+    "se": 0.9409,
+    "n": 2000
+  },
+  "AI": {
+    "mean": 30.6,
+    "sd_5fold": 2.0887,
+    "se": 1.0307,
+    "n": 2000
+  },
+  "Ins": {
+    "mean": 63.4792,
+    "sd_5fold": 3.2341,
+    "se": 0.5677,
+    "n": 2000
+  },
+  "Del": {
+    "mean": 5.4939,
+    "sd_5fold": 0.884,
+    "se": 0.1468,
+    "n": 2000
+  },
+  "Proportion": {
+    "mean": 68.2335,
+    "sd_5fold": 1.3611,
+    "se": 0.3558,
+    "n": 2000
+  }
+}

@@ -1,0 +1,23 @@
+
+=== Stage 4 CAM Evaluation: mini_imagenet | inception_v3 (9 methods, N=2000) ===
+  ==> [2026-12-22 09:42:30] [mini_imagenet/inception_v3/CAM        ] AD= 9.54 AI= 6.95 Ins=81.12 Del=28.22 (98.5s) -> /root/autodl-tmp/tpam_repro/results/stage4/mini_imagenet_inception_v3/raw_per_image/cam.csv
+  ==> [2026-12-22 09:44:48] [mini_imagenet/inception_v3/Grad-CAM   ] AD= 4.27 AI= 9.85 Ins=81.60 Del=26.66 (138.4s) -> /root/autodl-tmp/tpam_repro/results/stage4/mini_imagenet_inception_v3/raw_per_image/grad_cam.csv
+  ==> [2026-12-22 09:47:08] [mini_imagenet/inception_v3/Grad-CAM++ ] AD= 4.11 AI= 8.15 Ins=80.15 Del=28.13 (140.1s) -> /root/autodl-tmp/tpam_repro/results/stage4/mini_imagenet_inception_v3/raw_per_image/grad_campp.csv
+  ==> [2026-12-22 09:49:25] [mini_imagenet/inception_v3/XGrad-CAM  ] AD= 4.30 AI= 9.75 Ins=81.59 Del=26.70 (137.2s) -> /root/autodl-tmp/tpam_repro/results/stage4/mini_imagenet_inception_v3/raw_per_image/xgrad_cam.csv
+  ==> [2026-12-22 09:52:37] [mini_imagenet/inception_v3/SGrad-CAM++] AD= 4.07 AI= 7.90 Ins=80.14 Del=28.18 (191.7s) -> /root/autodl-tmp/tpam_repro/results/stage4/mini_imagenet_inception_v3/raw_per_image/sgrad_campp.csv
+  ==> [2026-12-22 09:54:52] [mini_imagenet/inception_v3/Layer-CAM  ] AD= 5.08 AI= 8.45 Ins=80.27 Del=27.66 (135.3s) -> /root/autodl-tmp/tpam_repro/results/stage4/mini_imagenet_inception_v3/raw_per_image/layer_cam.csv
+    [2026-12-22 10:14:54] [mini_imagenet/inception_v3/Score-CAM] 400/2000 (1201.7s)
+    [2026-12-22 10:34:21] [mini_imagenet/inception_v3/Score-CAM] 800/2000 (2368.4s)
+    [2026-12-22 10:54:20] [mini_imagenet/inception_v3/Score-CAM] 1200/2000 (3568.1s)
+    [2026-12-22 11:15:02] [mini_imagenet/inception_v3/Score-CAM] 1600/2000 (4809.3s)
+    [2026-12-22 11:33:49] [mini_imagenet/inception_v3/Score-CAM] 2000/2000 (5936.3s)
+  ==> [2026-12-22 11:33:49] [mini_imagenet/inception_v3/Score-CAM  ] AD= 0.64 AI=15.00 Ins=77.79 Del=36.07 (5936.3s) -> /root/autodl-tmp/tpam_repro/results/stage4/mini_imagenet_inception_v3/raw_per_image/score_cam.csv
+  ==> [2026-12-22 11:35:24] [mini_imagenet/inception_v3/P-CAM      ] AD= 5.63 AI= 8.05 Ins=81.09 Del=26.46 (95.0s) -> /root/autodl-tmp/tpam_repro/results/stage4/mini_imagenet_inception_v3/raw_per_image/p_cam.csv
+    [2026-12-22 11:50:03] [mini_imagenet/inception_v3/PI-CAM] 400/2000 (879.4s)
+    [2026-12-22 12:05:09] [mini_imagenet/inception_v3/PI-CAM] 800/2000 (1785.1s)
+    [2026-12-22 12:20:07] [mini_imagenet/inception_v3/PI-CAM] 1200/2000 (2683.6s)
+    [2026-12-22 12:34:57] [mini_imagenet/inception_v3/PI-CAM] 1600/2000 (3573.5s)
+    [2026-12-22 12:50:52] [mini_imagenet/inception_v3/PI-CAM] 2000/2000 (4528.2s)
+  ==> [2026-12-22 12:50:52] [mini_imagenet/inception_v3/PI-CAM     ] AD= 7.57 AI= 8.10 Ins=80.34 Del=29.02 (4528.2s) -> /root/autodl-tmp/tpam_repro/results/stage4/mini_imagenet_inception_v3/raw_per_image/pi_cam.csv
+
+=== STAGE 4 (mini_imagenet_inception_v3) DONE ===

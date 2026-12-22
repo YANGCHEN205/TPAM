@@ -1,0 +1,35 @@
+{
+  "dataset": "mini_imagenet",
+  "backbone": "inception_v3",
+  "method": "P-CAM",
+  "norm_convention": "ReLU_before_minmax_01",
+  "n_images": 2000,
+  "tpam_acc": 96.91666666666667,
+  "wall_sec": 95.0,
+  "raw_csv": "results/stage4/mini_imagenet_inception_v3/raw_per_image/p_cam.csv",
+  "timestamp": "2026-12-22T11:35:24",
+  "AD": {
+    "mean": 5.6287,
+    "sd_5fold": 1.3693,
+    "se": 0.4809,
+    "n": 2000
+  },
+  "AI": {
+    "mean": 8.05,
+    "sd_5fold": 1.1911,
+    "se": 0.6085,
+    "n": 2000
+  },
+  "Ins": {
+    "mean": 81.0944,
+    "sd_5fold": 3.6048,
+    "se": 0.3743,
+    "n": 2000
+  },
+  "Del": {
+    "mean": 26.4594,
+    "sd_5fold": 2.2377,
+    "se": 0.4182,
+    "n": 2000
+  }
+}

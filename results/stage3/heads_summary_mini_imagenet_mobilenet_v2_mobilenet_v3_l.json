@@ -1,0 +1,34 @@
+{
+  "mini_imagenet": {
+    "mobilenet_v2": {
+      "linear_acc": 91.2083,
+      "tpam_acc": 90.875,
+      "delta": -0.3333,
+      "tpam_correct": 10905,
+      "total": 12000,
+      "tpam_head_params": 111620,
+      "linear_head_params": 128100,
+      "ranks": [
+        40,
+        40
+      ],
+      "extract_sec": 63.8,
+      "total_sec": 1253.4
+    },
+    "mobilenet_v3_l": {
+      "linear_acc": 92.1833,
+      "tpam_acc": 91.8917,
+      "delta": -0.2917,
+      "tpam_correct": 11027,
+      "total": 12000,
+      "tpam_head_params": 86020,
+      "linear_head_params": 96100,
+      "ranks": [
+        40,
+        40
+      ],
+      "extract_sec": 40.7,
+      "total_sec": 1161.6
+    }
+  }
+}

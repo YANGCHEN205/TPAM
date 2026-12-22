@@ -1,0 +1,94 @@
+{
+  "mnist": {
+    "GAM": {
+      "mean_variance": 0.01698,
+      "sd_variance": 0.005122,
+      "se_variance": 0.000115,
+      "abs_mean_variance": 0.018953,
+      "abs_sd_variance": 0.00552,
+      "signed_mean_variance": 0.00721,
+      "signed_sd_variance": 0.002133,
+      "n_images": 2000,
+      "raw_csv": "results/stage2/raw_per_image/table5_mnist_gam.csv"
+    },
+    "SPAM": {
+      "mean_variance": 0.015817,
+      "sd_variance": 0.0049,
+      "se_variance": 0.00011,
+      "abs_mean_variance": 0.017776,
+      "abs_sd_variance": 0.00555,
+      "signed_mean_variance": 0.007697,
+      "signed_sd_variance": 0.00208,
+      "n_images": 2000,
+      "raw_csv": "results/stage2/raw_per_image/table5_mnist_spam.csv"
+    },
+    "TPAM": {
+      "mean_variance": 0.014673,
+      "sd_variance": 0.00509,
+      "se_variance": 0.000114,
+      "abs_mean_variance": 0.016352,
+      "abs_sd_variance": 0.005727,
+      "signed_mean_variance": 0.007268,
+      "signed_sd_variance": 0.002154,
+      "n_images": 2000,
+      "raw_csv": "results/stage2/raw_per_image/table5_mnist_tpam.csv"
+    },
+    "V-TPAM": {
+      "mean_variance": 0.015317,
+      "sd_variance": 0.00597,
+      "se_variance": 0.000133,
+      "abs_mean_variance": 0.017251,
+      "abs_sd_variance": 0.00676,
+      "signed_mean_variance": 0.007398,
+      "signed_sd_variance": 0.00226,
+      "n_images": 2000,
+      "raw_csv": "results/stage2/raw_per_image/table5_mnist_v_tpam.csv"
+    }
+  },
+  "fmnist": {
+    "GAM": {
+      "mean_variance": 0.016937,
+      "sd_variance": 0.007032,
+      "se_variance": 0.000157,
+      "abs_mean_variance": 0.018925,
+      "abs_sd_variance": 0.007861,
+      "signed_mean_variance": 0.008277,
+      "signed_sd_variance": 0.003344,
+      "n_images": 2000,
+      "raw_csv": "results/stage2/raw_per_image/table5_fmnist_gam.csv"
+    },
+    "SPAM": {
+      "mean_variance": 0.019315,
+      "sd_variance": 0.007165,
+      "se_variance": 0.00016,
+      "abs_mean_variance": 0.020707,
+      "abs_sd_variance": 0.007632,
+      "signed_mean_variance": 0.010109,
+      "signed_sd_variance": 0.003446,
+      "n_images": 2000,
+      "raw_csv": "results/stage2/raw_per_image/table5_fmnist_spam.csv"
+    },
+    "TPAM": {
+      "mean_variance": 0.014605,
+      "sd_variance": 0.005725,
+      "se_variance": 0.000128,
+      "abs_mean_variance": 0.016985,
+      "abs_sd_variance": 0.006778,
+      "signed_mean_variance": 0.008268,
+      "signed_sd_variance": 0.002822,
+      "n_images": 2000,
+      "raw_csv": "results/stage2/raw_per_image/table5_fmnist_tpam.csv"
+    },
+    "V-TPAM": {
+      "mean_variance": 0.013956,
+      "sd_variance": 0.006915,
+      "se_variance": 0.000155,
+      "abs_mean_variance": 0.015906,
+      "abs_sd_variance": 0.007682,
+      "signed_mean_variance": 0.007668,
+      "signed_sd_variance": 0.003296,
+      "n_images": 2000,
+      "raw_csv": "results/stage2/raw_per_image/table5_fmnist_v_tpam.csv"
+    }
+  }
+}

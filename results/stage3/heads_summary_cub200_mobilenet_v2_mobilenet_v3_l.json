@@ -1,0 +1,49 @@
+{
+  "cub200": {
+    "mobilenet_v2": {
+      "linear_acc": 62.5647,
+      "tpam_acc": 60.9424,
+      "delta": -1.6224,
+      "tpam_correct": 3531,
+      "total": 5794,
+      "tpam_head_params": 191432,
+      "linear_head_params": 256200,
+      "ranks": [
+        64,
+        64
+      ],
+      "extract_sec": 24.3,
+      "total_sec": 190.4
+    },
+    "mobilenet_v3_l": {
+      "linear_acc": 63.98,
+      "tpam_acc": 62.3749,
+      "delta": -1.6051,
+      "tpam_correct": 3614,
+      "total": 5794,
+      "tpam_head_params": 150472,
+      "linear_head_params": 192200,
+      "ranks": [
+        64,
+        64
+      ],
+      "extract_sec": 12.5,
+      "total_sec": 165.9
+    },
+    "mobilenet_v3_s": {
+      "linear_acc": 56.593,
+      "tpam_acc": 54.591,
+      "delta": -2.0021,
+      "tpam_correct": 3163,
+      "total": 5794,
+      "tpam_head_params": 101320,
+      "linear_head_params": 115400,
+      "ranks": [
+        64,
+        64
+      ],
+      "extract_sec": 12.0,
+      "total_sec": 168.4
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "mini_imagenet": {
+    "convnext_t": {
+      "linear_acc": 98.4417,
+      "tpam_acc": 98.3167,
+      "delta": -0.125,
+      "tpam_correct": 11798,
+      "total": 12000,
+      "tpam_head_params": 70660,
+      "linear_head_params": 76900,
+      "ranks": [
+        40,
+        40
+      ],
+      "extract_sec": 117.7,
+      "total_sec": 1297.7
+    },
+    "convnext_s": {
+      "linear_acc": 99.05,
+      "tpam_acc": 98.9583,
+      "delta": -0.0917,
+      "tpam_correct": 11875,
+      "total": 12000,
+      "tpam_head_params": 70660,
+      "linear_head_params": 76900,
+      "ranks": [
+        40,
+        40
+      ],
+      "extract_sec": 127.0,
+      "total_sec": 1218.8
+    }
+  }
+}

@@ -1,0 +1,45 @@
+[2026-12-22T14:25:48] Table 9/10 CMD=/root/autodl-tmp/tpam_repro/src/run_table9_table10.py --datasets mini_imagenet --backbones inception_v3 convnext_t convnext_s --seeds 10 | gpu=NVIDIA RTX PRO 6000 Blackwell Server Edition
+
+[T9/10] Extracting mini_imagenet/inception_v3 features (shape=(2048, 8, 8))...
+  Extracted train=(48000, 2048, 8, 8) test=(12000, 2048, 8, 8) (14.65 GB, dev=cuda:0) in 223.0s
+  [2026-12-22 14:35:20] [T9|mini_imagenet|inception_v3  |s0] Linear=96.97% TPAM=96.88% (d=-0.10pp)
+  [2026-12-22 14:41:09] [T9|mini_imagenet|inception_v3  |s1] Linear=97.01% TPAM=96.90% (d=-0.11pp)
+  [2026-12-22 14:47:00] [T9|mini_imagenet|inception_v3  |s2] Linear=96.95% TPAM=96.96% (d=+0.01pp)
+  [2026-12-22 14:52:49] [T9|mini_imagenet|inception_v3  |s3] Linear=96.99% TPAM=96.72% (d=-0.27pp)
+  [2026-12-22 14:58:05] [T9|mini_imagenet|inception_v3  |s4] Linear=96.93% TPAM=96.99% (d=+0.06pp)
+  [2026-12-22 15:00:43] [T9|mini_imagenet|inception_v3  |s5] Linear=97.04% TPAM=96.87% (d=-0.18pp)
+  [2026-12-22 15:03:20] [T9|mini_imagenet|inception_v3  |s6] Linear=97.03% TPAM=96.76% (d=-0.27pp)
+  [2026-12-22 15:05:57] [T9|mini_imagenet|inception_v3  |s7] Linear=96.95% TPAM=96.88% (d=-0.07pp)
+  [2026-12-22 15:08:29] [T9|mini_imagenet|inception_v3  |s8] Linear=96.97% TPAM=96.88% (d=-0.10pp)
+  [2026-12-22 15:10:39] [T9|mini_imagenet|inception_v3  |s9] Linear=96.99% TPAM=96.94% (d=-0.05pp)
+==> SUMMARY [T9|mini_imagenet|inception_v3]: Lin=96.98±0.04 (97.04) | TPAM=96.88±0.08 (96.99) | d_mean=-0.11pp
+
+[T9/10] Extracting mini_imagenet/convnext_t features (shape=(768, 7, 7))...
+  Extracted train=(48000, 768, 7, 7) test=(12000, 768, 7, 7) (4.21 GB, dev=cuda:0) in 74.4s
+  [2026-12-22 15:14:06] [T9|mini_imagenet|convnext_t    |s0] Linear=98.45% TPAM=98.35% (d=-0.10pp)
+  [2026-12-22 15:16:25] [T9|mini_imagenet|convnext_t    |s1] Linear=98.45% TPAM=98.40% (d=-0.05pp)
+  [2026-12-22 15:18:38] [T9|mini_imagenet|convnext_t    |s2] Linear=98.45% TPAM=98.47% (d=+0.02pp)
+  [2026-12-22 15:20:58] [T9|mini_imagenet|convnext_t    |s3] Linear=98.44% TPAM=98.44% (d=+0.00pp)
+  [2026-12-22 15:23:09] [T9|mini_imagenet|convnext_t    |s4] Linear=98.42% TPAM=98.33% (d=-0.10pp)
+  [2026-12-22 15:25:15] [T9|mini_imagenet|convnext_t    |s5] Linear=98.45% TPAM=98.33% (d=-0.12pp)
+  [2026-12-22 15:27:39] [T9|mini_imagenet|convnext_t    |s6] Linear=98.44% TPAM=98.50% (d=+0.06pp)
+  [2026-12-22 15:30:17] [T9|mini_imagenet|convnext_t    |s7] Linear=98.47% TPAM=98.36% (d=-0.11pp)
+  [2026-12-22 15:32:53] [T9|mini_imagenet|convnext_t    |s8] Linear=98.44% TPAM=98.33% (d=-0.12pp)
+  [2026-12-22 15:35:31] [T9|mini_imagenet|convnext_t    |s9] Linear=98.44% TPAM=98.29% (d=-0.15pp)
+==> SUMMARY [T9|mini_imagenet|convnext_t]: Lin=98.45±0.01 (98.47) | TPAM=98.38±0.07 (98.50) | d_mean=-0.07pp
+
+[T9/10] Extracting mini_imagenet/convnext_s features (shape=(768, 7, 7))...
+  Extracted train=(48000, 768, 7, 7) test=(12000, 768, 7, 7) (4.21 GB, dev=cuda:0) in 127.9s
+  [2026-12-22 15:40:15] [T9|mini_imagenet|convnext_s    |s0] Linear=99.06% TPAM=98.96% (d=-0.10pp)
+  [2026-12-22 15:42:42] [T9|mini_imagenet|convnext_s    |s1] Linear=99.06% TPAM=98.93% (d=-0.12pp)
+  [2026-12-22 15:45:16] [T9|mini_imagenet|convnext_s    |s2] Linear=99.06% TPAM=99.00% (d=-0.06pp)
+  [2026-12-22 15:47:45] [T9|mini_imagenet|convnext_s    |s3] Linear=99.06% TPAM=98.97% (d=-0.09pp)
+  [2026-12-22 15:50:06] [T9|mini_imagenet|convnext_s    |s4] Linear=99.05% TPAM=98.91% (d=-0.14pp)
+  [2026-12-22 15:52:34] [T9|mini_imagenet|convnext_s    |s5] Linear=99.05% TPAM=99.01% (d=-0.04pp)
+  [2026-12-22 15:55:03] [T9|mini_imagenet|convnext_s    |s6] Linear=99.04% TPAM=98.97% (d=-0.07pp)
+  [2026-12-22 15:57:23] [T9|mini_imagenet|convnext_s    |s7] Linear=99.05% TPAM=99.03% (d=-0.02pp)
+  [2026-12-22 15:59:51] [T9|mini_imagenet|convnext_s    |s8] Linear=99.05% TPAM=98.97% (d=-0.08pp)
+  [2026-12-22 16:02:13] [T9|mini_imagenet|convnext_s    |s9] Linear=99.05% TPAM=98.99% (d=-0.06pp)
+==> SUMMARY [T9|mini_imagenet|convnext_s]: Lin=99.05±0.01 (99.06) | TPAM=98.97±0.04 (99.03) | d_mean=-0.08pp
+
+=== TABLE 9 / TABLE 10 DONE ===

@@ -1,0 +1,41 @@
+{
+  "dataset": "cub200",
+  "backbone": "vgg16",
+  "method": "FullGrad",
+  "norm_convention": "ReLU_before_minmax_01",
+  "n_images": 2000,
+  "tpam_acc": 60.32102174663445,
+  "wall_sec": 180.3,
+  "raw_csv": "results/stage4/cub200_vgg16/raw_per_image/fullgrad.csv",
+  "timestamp": "2026-12-22T11:29:35",
+  "AD": {
+    "mean": 48.5625,
+    "sd_5fold": 4.9009,
+    "se": 0.9701,
+    "n": 2000
+  },
+  "AI": {
+    "mean": 13.45,
+    "sd_5fold": 2.9069,
+    "se": 0.7631,
+    "n": 2000
+  },
+  "Ins": {
+    "mean": 53.6976,
+    "sd_5fold": 3.8635,
+    "se": 0.7066,
+    "n": 2000
+  },
+  "Del": {
+    "mean": 4.7013,
+    "sd_5fold": 0.3987,
+    "se": 0.1315,
+    "n": 2000
+  },
+  "Proportion": {
+    "mean": 59.7898,
+    "sd_5fold": 1.3821,
+    "se": 0.3594,
+    "n": 2000
+  }
+}

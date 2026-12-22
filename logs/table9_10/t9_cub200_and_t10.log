@@ -1,0 +1,118 @@
+[2026-12-22T13:06:32] Table 9/10 CMD=/root/autodl-tmp/tpam_repro/src/run_table9_table10.py --datasets cub200 mini_imagenet --seeds 10 --run_table10 --force | gpu=NVIDIA RTX PRO 6000 Blackwell Server Edition
+
+[T9/10] Extracting cub200/vgg16 features (shape=(512, 7, 7))...
+  Extracted train=(5994, 512, 7, 7) test=(5794, 512, 7, 7) (0.55 GB, dev=cuda:0) in 33.2s
+  [2026-12-22 13:07:27] [T9|cub200       |vgg16         |s0] Linear=61.81% TPAM=61.32% (d=-0.48pp)
+  [2026-12-22 13:07:45] [T9|cub200       |vgg16         |s1] Linear=61.44% TPAM=60.44% (d=-1.00pp)
+  [2026-12-22 13:08:02] [T9|cub200       |vgg16         |s2] Linear=61.62% TPAM=61.06% (d=-0.55pp)
+  [2026-12-22 13:08:19] [T9|cub200       |vgg16         |s3] Linear=61.68% TPAM=60.98% (d=-0.71pp)
+  [2026-12-22 13:08:38] [T9|cub200       |vgg16         |s4] Linear=61.63% TPAM=59.35% (d=-2.28pp)
+  [2026-12-22 13:08:59] [T9|cub200       |vgg16         |s5] Linear=61.62% TPAM=60.75% (d=-0.86pp)
+  [2026-12-22 13:09:20] [T9|cub200       |vgg16         |s6] Linear=61.96% TPAM=60.46% (d=-1.50pp)
+  [2026-12-22 13:09:41] [T9|cub200       |vgg16         |s7] Linear=61.81% TPAM=60.77% (d=-1.04pp)
+  [2026-12-22 13:10:01] [T9|cub200       |vgg16         |s8] Linear=61.77% TPAM=60.55% (d=-1.23pp)
+  [2026-12-22 13:10:22] [T9|cub200       |vgg16         |s9] Linear=61.60% TPAM=60.44% (d=-1.16pp)
+==> SUMMARY [T9|cub200|vgg16]: Lin=61.69±0.15 (61.96) | TPAM=60.61±0.53 (61.32) | d_mean=-1.08pp
+
+[T9/10] Extracting cub200/inception_v3 features (shape=(2048, 8, 8))...
+  Extracted train=(5994, 2048, 8, 8) test=(5794, 2048, 8, 8) (2.88 GB, dev=cuda:0) in 30.0s
+  [2026-12-22 13:11:17] [T9|cub200       |inception_v3  |s0] Linear=63.67% TPAM=62.67% (d=-1.00pp)
+  [2026-12-22 13:11:43] [T9|cub200       |inception_v3  |s1] Linear=63.81% TPAM=62.67% (d=-1.14pp)
+  [2026-12-22 13:12:09] [T9|cub200       |inception_v3  |s2] Linear=63.72% TPAM=62.53% (d=-1.19pp)
+  [2026-12-22 13:12:34] [T9|cub200       |inception_v3  |s3] Linear=63.74% TPAM=62.34% (d=-1.40pp)
+  [2026-12-22 13:13:00] [T9|cub200       |inception_v3  |s4] Linear=63.65% TPAM=62.84% (d=-0.81pp)
+  [2026-12-22 13:13:26] [T9|cub200       |inception_v3  |s5] Linear=63.60% TPAM=62.94% (d=-0.66pp)
+  [2026-12-22 13:13:51] [T9|cub200       |inception_v3  |s6] Linear=63.81% TPAM=62.39% (d=-1.42pp)
+  [2026-12-22 13:14:17] [T9|cub200       |inception_v3  |s7] Linear=63.67% TPAM=62.44% (d=-1.23pp)
+  [2026-12-22 13:14:43] [T9|cub200       |inception_v3  |s8] Linear=63.88% TPAM=62.25% (d=-1.62pp)
+  [2026-12-22 13:15:08] [T9|cub200       |inception_v3  |s9] Linear=63.70% TPAM=61.91% (d=-1.79pp)
+==> SUMMARY [T9|cub200|inception_v3]: Lin=63.72±0.08 (63.88) | TPAM=62.50±0.30 (62.94) | d_mean=-1.23pp
+
+=== Running Table 10 (CUB-200 Inception-V3: Shared vs Class-specific, R1=R2=5, 10 seeds) ===
+  [2026-12-22 13:15:58] [T10|s0] Shared=44.79% (22840 params) | ClassSpec=63.34% (4130200 params)
+  [2026-12-22 13:16:46] [T10|s1] Shared=45.10% (22840 params) | ClassSpec=63.10% (4130200 params)
+  [2026-12-22 13:17:34] [T10|s2] Shared=45.46% (22840 params) | ClassSpec=63.00% (4130200 params)
+  [2026-12-22 13:18:21] [T10|s3] Shared=42.16% (22840 params) | ClassSpec=62.72% (4130200 params)
+  [2026-12-22 13:19:09] [T10|s4] Shared=44.84% (22840 params) | ClassSpec=63.39% (4130200 params)
+  [2026-12-22 13:19:55] [T10|s5] Shared=44.06% (22840 params) | ClassSpec=62.91% (4130200 params)
+  [2026-12-22 13:20:41] [T10|s6] Shared=44.10% (22840 params) | ClassSpec=63.01% (4130200 params)
+  [2026-12-22 13:21:27] [T10|s7] Shared=43.98% (22840 params) | ClassSpec=63.24% (4130200 params)
+  [2026-12-22 13:22:13] [T10|s8] Shared=45.22% (22840 params) | ClassSpec=63.27% (4130200 params)
+  [2026-12-22 13:22:58] [T10|s9] Shared=42.79% (22840 params) | ClassSpec=63.39% (4130200 params)
+==> SUMMARY [T10]: Shared=44.25±1.07 (0.02284M) | ClassSpec=63.14±0.23 (4.13020M)
+
+[T9/10] Extracting cub200/convnext_t features (shape=(768, 7, 7))...
+  Extracted train=(5994, 768, 7, 7) test=(5794, 768, 7, 7) (0.83 GB, dev=cuda:0) in 26.6s
+  [2026-12-22 13:23:45] [T9|cub200       |convnext_t    |s0] Linear=72.13% TPAM=73.18% (d=+1.05pp)
+  [2026-12-22 13:24:03] [T9|cub200       |convnext_t    |s1] Linear=72.45% TPAM=73.49% (d=+1.04pp)
+  [2026-12-22 13:24:23] [T9|cub200       |convnext_t    |s2] Linear=72.21% TPAM=73.39% (d=+1.17pp)
+  [2026-12-22 13:24:40] [T9|cub200       |convnext_t    |s3] Linear=72.07% TPAM=73.33% (d=+1.26pp)
+  [2026-12-22 13:24:58] [T9|cub200       |convnext_t    |s4] Linear=72.28% TPAM=73.37% (d=+1.09pp)
+  [2026-12-22 13:25:17] [T9|cub200       |convnext_t    |s5] Linear=72.09% TPAM=73.23% (d=+1.14pp)
+  [2026-12-22 13:25:37] [T9|cub200       |convnext_t    |s6] Linear=72.21% TPAM=73.89% (d=+1.67pp)
+  [2026-12-22 13:25:56] [T9|cub200       |convnext_t    |s7] Linear=72.16% TPAM=73.14% (d=+0.98pp)
+  [2026-12-22 13:26:16] [T9|cub200       |convnext_t    |s8] Linear=72.25% TPAM=74.01% (d=+1.76pp)
+  [2026-12-22 13:26:34] [T9|cub200       |convnext_t    |s9] Linear=72.20% TPAM=73.32% (d=+1.12pp)
+==> SUMMARY [T9|cub200|convnext_t]: Lin=72.21±0.11 (72.45) | TPAM=73.43±0.29 (74.01) | d_mean=+1.23pp
+
+[T9/10] Extracting cub200/convnext_s features (shape=(768, 7, 7))...
+  Extracted train=(5994, 768, 7, 7) test=(5794, 768, 7, 7) (0.83 GB, dev=cuda:0) in 22.7s
+  [2026-12-22 13:27:16] [T9|cub200       |convnext_s    |s0] Linear=72.23% TPAM=74.28% (d=+2.05pp)
+  [2026-12-22 13:27:35] [T9|cub200       |convnext_s    |s1] Linear=72.33% TPAM=74.77% (d=+2.43pp)
+  [2026-12-22 13:27:54] [T9|cub200       |convnext_s    |s2] Linear=72.21% TPAM=74.46% (d=+2.24pp)
+  [2026-12-22 13:28:13] [T9|cub200       |convnext_s    |s3] Linear=72.23% TPAM=74.51% (d=+2.28pp)
+  [2026-12-22 13:28:32] [T9|cub200       |convnext_s    |s4] Linear=72.18% TPAM=74.63% (d=+2.45pp)
+  [2026-12-22 13:28:51] [T9|cub200       |convnext_s    |s5] Linear=72.18% TPAM=74.32% (d=+2.14pp)
+  [2026-12-22 13:29:10] [T9|cub200       |convnext_s    |s6] Linear=72.37% TPAM=74.87% (d=+2.50pp)
+  [2026-12-22 13:29:30] [T9|cub200       |convnext_s    |s7] Linear=72.35% TPAM=74.68% (d=+2.33pp)
+  [2026-12-22 13:29:49] [T9|cub200       |convnext_s    |s8] Linear=72.23% TPAM=75.11% (d=+2.88pp)
+  [2026-12-22 13:30:09] [T9|cub200       |convnext_s    |s9] Linear=72.11% TPAM=74.58% (d=+2.47pp)
+==> SUMMARY [T9|cub200|convnext_s]: Lin=72.24±0.08 (72.37) | TPAM=74.62±0.25 (75.11) | d_mean=+2.38pp
+
+[T9/10] Extracting cub200/mobilenet_v2 features (shape=(1280, 7, 7))...
+  Extracted train=(5994, 1280, 7, 7) test=(5794, 1280, 7, 7) (1.38 GB, dev=cuda:0) in 16.1s
+  [2026-12-22 13:30:45] [T9|cub200       |mobilenet_v2  |s0] Linear=62.55% TPAM=61.15% (d=-1.40pp)
+  [2026-12-22 13:31:06] [T9|cub200       |mobilenet_v2  |s1] Linear=62.62% TPAM=60.58% (d=-2.04pp)
+  [2026-12-22 13:31:26] [T9|cub200       |mobilenet_v2  |s2] Linear=62.63% TPAM=60.84% (d=-1.79pp)
+  [2026-12-22 13:31:47] [T9|cub200       |mobilenet_v2  |s3] Linear=62.72% TPAM=60.63% (d=-2.09pp)
+  [2026-12-22 13:32:07] [T9|cub200       |mobilenet_v2  |s4] Linear=62.74% TPAM=61.10% (d=-1.64pp)
+  [2026-12-22 13:32:27] [T9|cub200       |mobilenet_v2  |s5] Linear=62.62% TPAM=60.94% (d=-1.67pp)
+  [2026-12-22 13:32:48] [T9|cub200       |mobilenet_v2  |s6] Linear=62.69% TPAM=61.06% (d=-1.62pp)
+  [2026-12-22 13:33:08] [T9|cub200       |mobilenet_v2  |s7] Linear=62.56% TPAM=61.01% (d=-1.55pp)
+  [2026-12-22 13:33:27] [T9|cub200       |mobilenet_v2  |s8] Linear=62.50% TPAM=60.60% (d=-1.90pp)
+  [2026-12-22 13:33:46] [T9|cub200       |mobilenet_v2  |s9] Linear=62.48% TPAM=60.42% (d=-2.05pp)
+==> SUMMARY [T9|cub200|mobilenet_v2]: Lin=62.61±0.09 (62.74) | TPAM=60.83±0.26 (61.15) | d_mean=-1.78pp
+
+[T9/10] Extracting cub200/mobilenet_v3_l features (shape=(960, 7, 7))...
+  Extracted train=(5994, 960, 7, 7) test=(5794, 960, 7, 7) (1.03 GB, dev=cuda:0) in 15.9s
+  [2026-12-22 13:34:22] [T9|cub200       |mobilenet_v3_l|s0] Linear=64.10% TPAM=62.29% (d=-1.81pp)
+  [2026-12-22 13:34:41] [T9|cub200       |mobilenet_v3_l|s1] Linear=64.07% TPAM=63.01% (d=-1.05pp)
+  [2026-12-22 13:35:01] [T9|cub200       |mobilenet_v3_l|s2] Linear=63.79% TPAM=62.84% (d=-0.95pp)
+  [2026-12-22 13:35:21] [T9|cub200       |mobilenet_v3_l|s3] Linear=63.88% TPAM=62.41% (d=-1.47pp)
+  [2026-12-22 13:35:40] [T9|cub200       |mobilenet_v3_l|s4] Linear=63.98% TPAM=61.98% (d=-2.00pp)
+  [2026-12-22 13:36:00] [T9|cub200       |mobilenet_v3_l|s5] Linear=64.12% TPAM=62.27% (d=-1.85pp)
+  [2026-12-22 13:36:20] [T9|cub200       |mobilenet_v3_l|s6] Linear=64.08% TPAM=62.17% (d=-1.92pp)
+  [2026-12-22 13:36:39] [T9|cub200       |mobilenet_v3_l|s7] Linear=63.91% TPAM=62.79% (d=-1.12pp)
+  [2026-12-22 13:36:58] [T9|cub200       |mobilenet_v3_l|s8] Linear=64.24% TPAM=63.17% (d=-1.07pp)
+  [2026-12-22 13:37:18] [T9|cub200       |mobilenet_v3_l|s9] Linear=64.31% TPAM=62.82% (d=-1.48pp)
+==> SUMMARY [T9|cub200|mobilenet_v3_l]: Lin=64.05±0.16 (64.31) | TPAM=62.58±0.40 (63.17) | d_mean=-1.47pp
+
+[T9/10] Extracting mini_imagenet/vgg16 features (shape=(512, 7, 7))...
+  Extracted train=(48000, 512, 7, 7) test=(12000, 512, 7, 7) (2.80 GB, dev=cuda:0) in 123.4s
+  [2026-12-22 13:41:35] [T9|mini_imagenet|vgg16         |s0] Linear=88.97% TPAM=89.16% (d=+0.19pp)
+  [2026-12-22 13:43:50] [T9|mini_imagenet|vgg16         |s1] Linear=88.98% TPAM=88.93% (d=-0.05pp)
+  [2026-12-22 13:46:07] [T9|mini_imagenet|vgg16         |s2] Linear=88.99% TPAM=88.97% (d=-0.02pp)
+  [2026-12-22 13:48:24] [T9|mini_imagenet|vgg16         |s3] Linear=88.94% TPAM=88.80% (d=-0.14pp)
+  [2026-12-22 13:50:36] [T9|mini_imagenet|vgg16         |s4] Linear=88.93% TPAM=89.29% (d=+0.36pp)
+  [2026-12-22 13:52:47] [T9|mini_imagenet|vgg16         |s5] Linear=88.83% TPAM=89.29% (d=+0.47pp)
+  [2026-12-22 13:55:01] [T9|mini_imagenet|vgg16         |s6] Linear=88.97% TPAM=89.07% (d=+0.09pp)
+  [2026-12-22 13:57:15] [T9|mini_imagenet|vgg16         |s7] Linear=88.89% TPAM=89.28% (d=+0.39pp)
+  [2026-12-22 13:59:28] [T9|mini_imagenet|vgg16         |s8] Linear=89.01% TPAM=89.08% (d=+0.07pp)
+  [2026-12-22 14:01:41] [T9|mini_imagenet|vgg16         |s9] Linear=88.90% TPAM=89.24% (d=+0.34pp)
+==> SUMMARY [T9|mini_imagenet|vgg16]: Lin=88.94±0.06 (89.01) | TPAM=89.11±0.17 (89.29) | d_mean=+0.17pp
+
+[T9/10] Extracting mini_imagenet/inception_v3 features (shape=(2048, 8, 8))...
+  Extracted train=(48000, 2048, 8, 8) test=(12000, 2048, 8, 8) (14.65 GB, dev=cuda:0) in 89.1s
+  [2026-12-22 14:05:37] [T9|mini_imagenet|inception_v3  |s0] Linear=97.07% TPAM=96.88% (d=-0.19pp)
+  [2026-12-22 14:08:05] [T9|mini_imagenet|inception_v3  |s1] Linear=97.01% TPAM=96.90% (d=-0.11pp)
+  [2026-12-22 14:10:29] [T9|mini_imagenet|inception_v3  |s2] Linear=96.95% TPAM=96.96% (d=+0.01pp)

@@ -1,0 +1,23 @@
+[2026-12-22T09:40:50] Stage 2 Self-Explain (N=2000, GPU=NVIDIA RTX PRO 6000 Blackwell Server Edition)
+
+=== Stage 2 Self-Explain Evaluation: mnist ===
+  Loaded mnist T-TPAM (seed0 acc=98.33%, sub acc=98.25%)
+  [mnist] Self-Explain (0.1s): AD=0.45±0.18, AI=6.65±1.22, Ins=98.29±0.05, Del=2.92±0.15
+  [mnist] SHAP         (4.6s): AD=3.53±0.40, AI=3.95±0.76, Ins=97.05±0.20, Del=5.94±0.26
+  [mnist] LIME         (31.4s): AD=2.38±0.61, AI=5.80±0.87, Ins=94.99±0.29, Del=6.61±0.55
+  [mnist] Table 5 GAM    relu_var=0.01698±0.00512 | abs_var=0.01895 | signed_var=0.00721
+  [mnist] Table 5 SPAM   relu_var=0.01582±0.00490 | abs_var=0.01778 | signed_var=0.00770
+  [mnist] Table 5 TPAM   relu_var=0.01467±0.00509 | abs_var=0.01635 | signed_var=0.00727
+  [mnist] Table 5 V-TPAM relu_var=0.01532±0.00597 | abs_var=0.01725 | signed_var=0.00740
+
+=== Stage 2 Self-Explain Evaluation: fmnist ===
+  Loaded fmnist T-TPAM (seed0 acc=90.43%, sub acc=90.60%)
+  [fmnist] Self-Explain (0.3s): AD=0.77±0.07, AI=48.75±2.00, Ins=97.80±0.11, Del=3.21±0.34
+  [fmnist] SHAP         (1.1s): AD=17.56±1.10, AI=19.90±2.58, Ins=89.59±0.33, Del=9.94±0.65
+  [fmnist] LIME         (39.9s): AD=1.70±0.30, AI=42.10±2.59, Ins=91.01±0.19, Del=7.22±0.37
+  [fmnist] Table 5 GAM    relu_var=0.01694±0.00703 | abs_var=0.01892 | signed_var=0.00828
+  [fmnist] Table 5 SPAM   relu_var=0.01932±0.00716 | abs_var=0.02071 | signed_var=0.01011
+  [fmnist] Table 5 TPAM   relu_var=0.01460±0.00573 | abs_var=0.01699 | signed_var=0.00827
+  [fmnist] Table 5 V-TPAM relu_var=0.01396±0.00691 | abs_var=0.01591 | signed_var=0.00767
+
+=== STAGE 2 DONE ===

@@ -1,0 +1,31 @@
+[2026-12-22T14:12:32] Table 9/10 CMD=/root/autodl-tmp/tpam_repro/src/run_table9_table10.py --datasets mini_imagenet --backbones mobilenet_v2 mobilenet_v3_l --seeds 10 | gpu=NVIDIA RTX PRO 6000 Blackwell Server Edition
+
+[T9/10] Extracting mini_imagenet/mobilenet_v2 features (shape=(1280, 7, 7))...
+  Extracted train=(48000, 1280, 7, 7) test=(12000, 1280, 7, 7) (7.01 GB, dev=cuda:0) in 74.8s
+  [2026-12-22 14:17:40] [T9|mini_imagenet|mobilenet_v2  |s0] Linear=91.24% TPAM=91.17% (d=-0.07pp)
+  [2026-12-22 14:21:31] [T9|mini_imagenet|mobilenet_v2  |s1] Linear=91.28% TPAM=91.19% (d=-0.08pp)
+  [2026-12-22 14:25:26] [T9|mini_imagenet|mobilenet_v2  |s2] Linear=91.21% TPAM=91.27% (d=+0.06pp)
+  [2026-12-22 14:29:36] [T9|mini_imagenet|mobilenet_v2  |s3] Linear=91.31% TPAM=91.53% (d=+0.22pp)
+  [2026-12-22 14:33:55] [T9|mini_imagenet|mobilenet_v2  |s4] Linear=91.22% TPAM=91.07% (d=-0.15pp)
+  [2026-12-22 14:38:14] [T9|mini_imagenet|mobilenet_v2  |s5] Linear=91.21% TPAM=90.98% (d=-0.22pp)
+  [2026-12-22 14:42:36] [T9|mini_imagenet|mobilenet_v2  |s6] Linear=91.22% TPAM=91.04% (d=-0.18pp)
+  [2026-12-22 14:46:58] [T9|mini_imagenet|mobilenet_v2  |s7] Linear=91.22% TPAM=90.97% (d=-0.24pp)
+  [2026-12-22 14:51:18] [T9|mini_imagenet|mobilenet_v2  |s8] Linear=91.30% TPAM=91.31% (d=+0.01pp)
+  [2026-12-22 14:55:31] [T9|mini_imagenet|mobilenet_v2  |s9] Linear=91.31% TPAM=91.10% (d=-0.21pp)
+==> SUMMARY [T9|mini_imagenet|mobilenet_v2]: Lin=91.25±0.04 (91.31) | TPAM=91.16±0.17 (91.53) | d_mean=-0.09pp
+
+[T9/10] Extracting mini_imagenet/mobilenet_v3_l features (shape=(960, 7, 7))...
+  Extracted train=(48000, 960, 7, 7) test=(12000, 960, 7, 7) (5.26 GB, dev=cuda:0) in 77.0s
+  [2026-12-22 14:59:52] [T9|mini_imagenet|mobilenet_v3_l|s0] Linear=92.15% TPAM=91.97% (d=-0.18pp)
+  [2026-12-22 15:02:24] [T9|mini_imagenet|mobilenet_v3_l|s1] Linear=92.21% TPAM=91.97% (d=-0.24pp)
+  [2026-12-22 15:04:56] [T9|mini_imagenet|mobilenet_v3_l|s2] Linear=92.12% TPAM=91.88% (d=-0.23pp)
+  [2026-12-22 15:07:27] [T9|mini_imagenet|mobilenet_v3_l|s3] Linear=92.19% TPAM=91.83% (d=-0.36pp)
+  [2026-12-22 15:09:46] [T9|mini_imagenet|mobilenet_v3_l|s4] Linear=92.22% TPAM=91.97% (d=-0.25pp)
+  [2026-12-22 15:11:59] [T9|mini_imagenet|mobilenet_v3_l|s5] Linear=92.19% TPAM=91.98% (d=-0.21pp)
+  [2026-12-22 15:14:13] [T9|mini_imagenet|mobilenet_v3_l|s6] Linear=92.22% TPAM=91.79% (d=-0.43pp)
+  [2026-12-22 15:16:32] [T9|mini_imagenet|mobilenet_v3_l|s7] Linear=92.28% TPAM=92.03% (d=-0.24pp)
+  [2026-12-22 15:18:39] [T9|mini_imagenet|mobilenet_v3_l|s8] Linear=92.17% TPAM=91.88% (d=-0.30pp)
+  [2026-12-22 15:20:59] [T9|mini_imagenet|mobilenet_v3_l|s9] Linear=92.15% TPAM=91.87% (d=-0.28pp)
+==> SUMMARY [T9|mini_imagenet|mobilenet_v3_l]: Lin=92.19±0.05 (92.28) | TPAM=91.92±0.08 (92.03) | d_mean=-0.27pp
+
+=== TABLE 9 / TABLE 10 DONE ===

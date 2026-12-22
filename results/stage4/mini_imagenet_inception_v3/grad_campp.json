@@ -1,0 +1,35 @@
+{
+  "dataset": "mini_imagenet",
+  "backbone": "inception_v3",
+  "method": "Grad-CAM++",
+  "norm_convention": "ReLU_before_minmax_01",
+  "n_images": 2000,
+  "tpam_acc": 96.91666666666667,
+  "wall_sec": 140.1,
+  "raw_csv": "results/stage4/mini_imagenet_inception_v3/raw_per_image/grad_campp.csv",
+  "timestamp": "2026-12-22T09:47:08",
+  "AD": {
+    "mean": 4.1118,
+    "sd_5fold": 1.4001,
+    "se": 0.4145,
+    "n": 2000
+  },
+  "AI": {
+    "mean": 8.15,
+    "sd_5fold": 1.4853,
+    "se": 0.6119,
+    "n": 2000
+  },
+  "Ins": {
+    "mean": 80.1467,
+    "sd_5fold": 4.2013,
+    "se": 0.3988,
+    "n": 2000
+  },
+  "Del": {
+    "mean": 28.1273,
+    "sd_5fold": 2.5335,
+    "se": 0.4377,
+    "n": 2000
+  }
+}

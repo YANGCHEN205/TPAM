@@ -1,0 +1,41 @@
+{
+  "dataset": "cub200",
+  "backbone": "vgg16",
+  "method": "Grad-CAM++",
+  "norm_convention": "ReLU_before_minmax_01",
+  "n_images": 2000,
+  "tpam_acc": 60.32102174663445,
+  "wall_sec": 188.6,
+  "raw_csv": "results/stage4/cub200_vgg16/raw_per_image/grad_campp.csv",
+  "timestamp": "2026-12-22T09:52:29",
+  "AD": {
+    "mean": 37.4597,
+    "sd_5fold": 5.3555,
+    "se": 0.9192,
+    "n": 2000
+  },
+  "AI": {
+    "mean": 18.2,
+    "sd_5fold": 1.1911,
+    "se": 0.863,
+    "n": 2000
+  },
+  "Ins": {
+    "mean": 57.5556,
+    "sd_5fold": 3.4015,
+    "se": 0.6533,
+    "n": 2000
+  },
+  "Del": {
+    "mean": 6.1999,
+    "sd_5fold": 0.6091,
+    "se": 0.1781,
+    "n": 2000
+  },
+  "Proportion": {
+    "mean": 63.4306,
+    "sd_5fold": 1.0897,
+    "se": 0.3208,
+    "n": 2000
+  }
+}

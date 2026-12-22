@@ -1,0 +1,35 @@
+{
+  "dataset": "mini_imagenet",
+  "backbone": "vgg16",
+  "method": "XGrad-CAM",
+  "norm_convention": "ReLU_before_minmax_01",
+  "n_images": 2000,
+  "tpam_acc": 88.88333333333334,
+  "wall_sec": 189.4,
+  "raw_csv": "results/stage4/mini_imagenet_vgg16/raw_per_image/xgrad_cam.csv",
+  "timestamp": "2026-12-22T09:55:39",
+  "AD": {
+    "mean": 10.9297,
+    "sd_5fold": 2.9292,
+    "se": 0.5791,
+    "n": 2000
+  },
+  "AI": {
+    "mean": 15.7,
+    "sd_5fold": 4.5634,
+    "se": 0.8137,
+    "n": 2000
+  },
+  "Ins": {
+    "mean": 76.2267,
+    "sd_5fold": 5.2572,
+    "se": 0.4902,
+    "n": 2000
+  },
+  "Del": {
+    "mean": 18.8367,
+    "sd_5fold": 2.1777,
+    "se": 0.359,
+    "n": 2000
+  }
+}

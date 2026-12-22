@@ -1,0 +1,41 @@
+{
+  "dataset": "cub200",
+  "backbone": "vgg16",
+  "method": "Adapted LRP",
+  "norm_convention": "ReLU_before_minmax_01",
+  "n_images": 2000,
+  "tpam_acc": 60.32102174663445,
+  "wall_sec": 186.6,
+  "raw_csv": "results/stage4/cub200_vgg16/raw_per_image/adapted_lrp.csv",
+  "timestamp": "2026-12-22T11:32:42",
+  "AD": {
+    "mean": 96.415,
+    "sd_5fold": 1.0846,
+    "se": 0.2763,
+    "n": 2000
+  },
+  "AI": {
+    "mean": 0.4,
+    "sd_5fold": 0.3791,
+    "se": 0.1412,
+    "n": 2000
+  },
+  "Ins": {
+    "mean": 33.5979,
+    "sd_5fold": 2.4172,
+    "se": 0.595,
+    "n": 2000
+  },
+  "Del": {
+    "mean": 4.226,
+    "sd_5fold": 0.2925,
+    "se": 0.1396,
+    "n": 2000
+  },
+  "Proportion": {
+    "mean": 78.2847,
+    "sd_5fold": 2.3184,
+    "se": 0.2958,
+    "n": 2000
+  }
+}

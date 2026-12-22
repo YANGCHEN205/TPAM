@@ -1,0 +1,41 @@
+{
+  "dataset": "cub200",
+  "backbone": "inception_v3",
+  "method": "PI-CAM",
+  "norm_convention": "ReLU_before_minmax_01",
+  "n_images": 2000,
+  "tpam_acc": 62.09872281670694,
+  "wall_sec": 4538.6,
+  "raw_csv": "results/stage4/cub200_inception_v3/raw_per_image/pi_cam.csv",
+  "timestamp": "2026-12-22T12:51:08",
+  "AD": {
+    "mean": 37.4929,
+    "sd_5fold": 3.8352,
+    "se": 0.9657,
+    "n": 2000
+  },
+  "AI": {
+    "mean": 28.9,
+    "sd_5fold": 3.719,
+    "se": 1.0139,
+    "n": 2000
+  },
+  "Ins": {
+    "mean": 60.9527,
+    "sd_5fold": 3.7951,
+    "se": 0.6108,
+    "n": 2000
+  },
+  "Del": {
+    "mean": 6.1699,
+    "sd_5fold": 1.0202,
+    "se": 0.166,
+    "n": 2000
+  },
+  "Proportion": {
+    "mean": 64.3625,
+    "sd_5fold": 1.4138,
+    "se": 0.4039,
+    "n": 2000
+  }
+}
