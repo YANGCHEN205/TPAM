@@ -45,7 +45,7 @@
     "prepare_vision_assets.py": "f2f34bbe15f9374e844981d137d1b0256febfa252a049f843812bfa7e282b59c",
     "rerender_cam_figures.py": "0dac9abed25b03e6aa327d61d55152e79f801d30df6d7f8fb3bc3fd7aa7a2f8a",
     "run_stage2_self_explain.py": "ccf09ad6ba757e538a3049b5e9bf0c377d89953a1432c559ad71a43f460347d0",
-    "run_stage4_cam_eval.py": "4f87e621f0012b35804285b172420416f3595ebcb21ff9f209d1d2c1ed58e655",
+    "run_stage4_cam_eval.py": "3ffcb10c6fed2250c4771a73558cbb79769ff1f20d05a9b66f5e389e53e2a426",
     "run_stage5_latency.py": "f5aea949e0ee514b3e87f5419e77cdfab4ffc601fde78fe107d5ae89ca73d435",
     "run_table2_init_ablation.py": "5a62809b752004fdc58f9947756f2320c14b5d78d025a8e84f91fea7d60eac23",
     "run_table3.py": "5dee49aed2071ae54035ad9a7f448d0f60b504cc0c58f491c3c0b226497b0d39",

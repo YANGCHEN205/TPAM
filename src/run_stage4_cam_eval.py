@@ -435,7 +435,7 @@ def overlay_heatmap(img_hwc: np.ndarray, sal_hw: np.ndarray, alpha: float = 0.5)
 
 def generate_fig10_and_fig11(ckpt_dir: str, fig_dir: str, out_dir: str, device: torch.device):
     """Regenerate Fig. 10 (Inception-V3 x 9 CAMs) and Fig. 11 (3 backbones x 4 CAMs),
-    saving raw .npy maps and running automated pixel-level distinctness forensic self-check!
+    saving raw .npy maps and running automated pixel-level distinctness verification.
     """
     os.makedirs(fig_dir, exist_ok=True)
     npy_dir = os.path.join(fig_dir, "saliency_npy")
