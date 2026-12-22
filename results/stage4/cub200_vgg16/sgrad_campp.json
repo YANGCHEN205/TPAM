@@ -2,39 +2,39 @@
   "dataset": "cub200",
   "backbone": "vgg16",
   "method": "SGrad-CAM++",
-  "norm_convention": "ReLU_before_minmax_01",
+  "norm_convention": "std_relu_pixel01_black_mask_official_scorecam_completeness_picam",
   "n_images": 2000,
   "tpam_acc": 60.32102174663445,
-  "wall_sec": 268.5,
+  "wall_sec": 56.5,
   "raw_csv": "results/stage4/cub200_vgg16/raw_per_image/sgrad_campp.csv",
-  "timestamp": "2026-12-22T10:00:07",
+  "timestamp": "2026-12-22T21:21:05",
   "AD": {
-    "mean": 38.3061,
-    "sd_5fold": 4.9175,
-    "se": 0.9243,
+    "mean": 37.0522,
+    "sd_5fold": 3.8,
+    "se": 0.9074,
     "n": 2000
   },
   "AI": {
-    "mean": 17.85,
-    "sd_5fold": 1.0983,
-    "se": 0.8565,
+    "mean": 18.2,
+    "sd_5fold": 2.057,
+    "se": 0.863,
     "n": 2000
   },
   "Ins": {
-    "mean": 57.2198,
-    "sd_5fold": 3.3919,
-    "se": 0.6526,
+    "mean": 49.4238,
+    "sd_5fold": 3.1966,
+    "se": 0.6829,
     "n": 2000
   },
   "Del": {
-    "mean": 6.1288,
-    "sd_5fold": 0.561,
-    "se": 0.1725,
+    "mean": 4.9579,
+    "sd_5fold": 1.1285,
+    "se": 0.1525,
     "n": 2000
   },
   "Proportion": {
     "mean": 64.8425,
-    "sd_5fold": 1.1506,
+    "sd_5fold": 1.1498,
     "se": 0.3201,
     "n": 2000
   }

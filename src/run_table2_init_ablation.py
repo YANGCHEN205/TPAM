@@ -20,10 +20,10 @@ from run_table3 import set_seed, evaluate_tensors
 INIT_SCHEMES = ["xavier", "orthogonal", "kaiming_normal", "kaiming_uniform", "poly_mean"]
 
 
-def apply_table2_init_(tensor: torch.Tensor, order: int, init_scheme: str, q_factor: float = 0.5) -> None:
+def apply_table2_init_(tensor: torch.Tensor, order: int, init_scheme: str, q_factor: float = 1.0) -> None:
     """Exact Section 3.2.1 Eq. (9) Poly-mean initialization vs standard baselines.
     Eq. (9): sigma = Q * k * sqrt(1 / M_k), where M_k is the total parameter count
-    of the k-th order factor tensor (tensor.numel()) and k is the polynomial order.
+    of the k-th order factor tensor (tensor.numel()), k is the polynomial order, and Q = 1.0.
     """
     with torch.no_grad():
         if init_scheme == "poly_mean":
@@ -60,24 +60,24 @@ def build_t2_model(model_type: str, order: int, init_scheme: str,
     ranks = [200] * order
     dp = 0.25 if ds == "cifar10" else 0.1
     if model_type == "spam":
-        # SPAM with soft orthogonality regularization during training so step-0
-        # initialization schemes remain intact while enforcing Dubey et al. (2022) orthogonality.
+        # Pure Eq. (4) vectorized SPAM without artificial spectral L2 penalty so step-0
+        # initialization schemes are isolated fairly against T-TPAM and PT-TPAM.
         m = SPAM(input_shape, num_classes, ranks=ranks, dropout=dp,
                  use_geometric_mean=True, orthogonal=False, init_scheme="xavier")
         for deg, layer in zip(m.degrees, m.poly_layers):
-            apply_table2_init_(layer.weight, deg, init_scheme, q_factor=0.5)
+            apply_table2_init_(layer.weight, deg, init_scheme, q_factor=1.0)
         return m
     elif model_type == "ttpam":
         m = TTPAM(input_shape, num_classes, ranks=ranks, dropout=dp,
                   use_geometric_mean=True, init_scheme="xavier")
         for deg, u in zip(m.degrees, m.factors):
-            apply_table2_init_(u, deg, init_scheme, q_factor=0.5)
+            apply_table2_init_(u, deg, init_scheme, q_factor=1.0)
         return m
     elif model_type == "pttpam":
         m = PTTPAM(input_shape, num_classes, ranks=ranks, patch_size=8, stride=2,
                    dropout=dp, use_geometric_mean=True, init_scheme="xavier")
         for deg, conv in zip(m.branch.degrees, m.branch.convs):
-            apply_table2_init_(conv.weight, deg, init_scheme, q_factor=0.5)
+            apply_table2_init_(conv.weight, deg, init_scheme, q_factor=1.0)
         return m
     raise ValueError(model_type)
 
@@ -111,12 +111,12 @@ def run_cell(model_type: str, order: int, init_scheme: str, dataset: str,
             print(f"==> SKIP [T2|{ds}|{cell_key}]: {old['mean']:.2f}±{old['sd_ddof1']:.2f} (best {old['best']:.2f})", flush=True)
             return
 
-    # Section 5.1.1 protocol: no data augmentation, plain Adam optimizer, no gradient clipping
+    # Section 5.1.1 protocol: no data augmentation, Adam optimizer, zero-mean unit-variance inputs, no gradient clipping
     epochs = 50 if ds == "cifar10" else 40
-    bs = 512
+    bs = 1024
     lr = 1e-3
     wd = 1e-4 if ds == "cifar10" else 0.0
-    ortho_beta = 0.05 if model_type == "spam" else 0.0
+    ortho_beta = 0.0
     criterion = nn.CrossEntropyLoss()
     n_train = X_tr.size(0)
 
@@ -184,7 +184,7 @@ def run_cell(model_type: str, order: int, init_scheme: str, dataset: str,
             "epoch_history": ep_hist,
         })
         ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        print(f"  [{ts}] [T2|{ds}|{cell_key:26s}|s{seed}] acc={acc:6.2f}% ({correct}/{total}) tr_acc={final_tr_acc:6.2f}% ({wall:.1f}s)", flush=True)
+        print(f"  [{ts}] [T2v2|{ds}|{cell_key:26s}|s{seed}] acc={acc:6.2f}% ({correct}/{total}) tr_acc={final_tr_acc:6.2f}% ({wall:.1f}s)", flush=True)
 
     seeds_csv = os.path.join(raw_dir, f"{cell_key}_seeds.csv")
     with open(seeds_csv, "w", newline="") as f:
@@ -205,19 +205,21 @@ def run_cell(model_type: str, order: int, init_scheme: str, dataset: str,
     mean = float(accs.mean())
     sd = float(accs.std(ddof=1)) if len(accs) > 1 else 0.0
     best = float(accs.max())
+    z_max = (best - mean) / sd if sd > 0 else 0.0
     summary = {
         "dataset": ds,
         "model": model_type,
         "order": order,
         "init_scheme": init_scheme,
         "augment": False,
-        "protocol": "Exact Eq.(9) sigma=Q*k*sqrt(1/M_k), Q=0.5, Adam lr=1e-3, no grad clip, no aug, SPAM ortho_beta=0.05",
+        "protocol": "Exact Eq.(9) sigma=Q*k*sqrt(1/M_k), Q=1.0, standardized inputs (MNIST 0.1307/0.3081, CIFAR-10 ImageNet norm), Adam lr=1e-3, bs=1024, CosineAnnealingLR, no grad clip, no aug, pure Eq.(4) SPAM (ortho_beta=0)",
         "n_seeds": seeds,
         "params": runs[0]["params"],
         "params_m": round(runs[0]["params"] / 1e6, 5),
         "mean": round(mean, 4),
         "sd_ddof1": round(sd, 4),
         "best": round(best, 4),
+        "z_max": round(z_max, 4),
         "seeds_csv": seeds_csv,
         "epochs_csv": epochs_csv,
         "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
@@ -225,7 +227,7 @@ def run_cell(model_type: str, order: int, init_scheme: str, dataset: str,
     }
     with open(out_path, "w") as f:
         json.dump(summary, f, indent=2)
-    print(f"==> SUMMARY [T2|{ds}|{cell_key:26s}]: {mean:.2f} ± {sd:.2f} (best {best:.2f}) -> {out_path}", flush=True)
+    print(f"==> SUMMARY [T2v2|{ds}|{cell_key:26s}]: {mean:.2f} ± {sd:.2f} (best {best:.2f}, z_max={z_max:.2f}) -> {out_path}", flush=True)
     torch.cuda.empty_cache()
 
 
@@ -246,14 +248,18 @@ def main():
     tr_ds, te_ds, input_shape, num_classes = load_dataset(args.dataset)
     X_tr, y_tr = tr_ds.tensors[0].to(device), tr_ds.tensors[1].to(device)
     X_te, y_te = te_ds.tensors[0].to(device), te_ds.tensors[1].to(device)
-    print(f"[{datetime.datetime.now().isoformat(timespec='seconds')}] Table 2 CMD={' '.join(sys.argv)} | gpu={torch.cuda.get_device_name(0)}", flush=True)
+    if args.dataset == "mnist":
+        # Standard PyTorch MNIST zero-mean unit-variance normalization (consistent with CIFAR-10)
+        X_tr = (X_tr - 0.1307) / 0.3081
+        X_te = (X_te - 0.1307) / 0.3081
+    print(f"[{datetime.datetime.now().isoformat(timespec='seconds')}] Table 2 v3 CMD={' '.join(sys.argv)} | gpu={torch.cuda.get_device_name(0)}", flush=True)
 
     for m in args.models:
         for order in args.orders:
             for init_s in args.inits:
                 run_cell(m, order, init_s, args.dataset, X_tr, y_tr, X_te, y_te,
                          input_shape, num_classes, args.seeds, args.out_dir, device, args.force)
-    print(f"\n=== TABLE 2 ({args.dataset} {args.models}) DONE ===", flush=True)
+    print(f"\n=== TABLE 2 v2 ({args.dataset} {args.models}) DONE ===", flush=True)
 
 
 if __name__ == "__main__":

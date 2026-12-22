@@ -1,0 +1,18 @@
+
+=== Stage 4 CAM Evaluation: cub200 | vgg16 (11 methods, N=2000) ===
+  ==> [2026-12-22 21:17:45] [cub200/vgg16/CAM        ] AD=55.58 AI= 9.65 Ins=47.76 Del= 5.22 Prop=66.80±2.32 (32.7s) -> /root/autodl-tmp/tpam_repro/results/stage4/cub200_vgg16/raw_per_image/cam.csv
+  ==> [2026-12-22 21:18:30] [cub200/vgg16/Grad-CAM   ] AD=38.60 AI=17.75 Ins=51.30 Del= 4.36 Prop=65.47±1.85 (44.8s) -> /root/autodl-tmp/tpam_repro/results/stage4/cub200_vgg16/raw_per_image/grad_cam.csv
+  ==> [2026-12-22 21:19:27] [cub200/vgg16/Grad-CAM++ ] AD=36.16 AI=18.15 Ins=49.28 Del= 4.96 Prop=63.43±1.09 (57.6s) -> /root/autodl-tmp/tpam_repro/results/stage4/cub200_vgg16/raw_per_image/grad_campp.csv
+  ==> [2026-12-22 21:20:08] [cub200/vgg16/XGrad-CAM  ] AD=39.50 AI=17.40 Ins=51.57 Del= 4.36 Prop=67.88±1.59 (40.7s) -> /root/autodl-tmp/tpam_repro/results/stage4/cub200_vgg16/raw_per_image/xgrad_cam.csv
+  ==> [2026-12-22 21:21:05] [cub200/vgg16/SGrad-CAM++] AD=37.05 AI=18.20 Ins=49.42 Del= 4.96 Prop=64.84±1.15 (56.5s) -> /root/autodl-tmp/tpam_repro/results/stage4/cub200_vgg16/raw_per_image/sgrad_campp.csv
+  ==> [2026-12-22 21:21:45] [cub200/vgg16/Layer-CAM  ] AD=38.64 AI=16.15 Ins=51.37 Del= 4.91 Prop=68.72±1.03 (40.2s) -> /root/autodl-tmp/tpam_repro/results/stage4/cub200_vgg16/raw_per_image/layer_cam.csv
+    [2026-12-22 21:23:24] [cub200/vgg16/Score-CAM] 400/2000 (99.5s)
+    [2026-12-22 21:24:55] [cub200/vgg16/Score-CAM] 800/2000 (190.7s)
+    [2026-12-22 21:26:26] [cub200/vgg16/Score-CAM] 1200/2000 (281.7s)
+    [2026-12-22 21:27:58] [cub200/vgg16/Score-CAM] 1600/2000 (373.2s)
+    [2026-12-22 21:29:30] [cub200/vgg16/Score-CAM] 2000/2000 (465.3s)
+  ==> [2026-12-22 21:29:30] [cub200/vgg16/Score-CAM  ] AD=35.77 AI=18.35 Ins=48.62 Del= 5.10 Prop=64.77±1.14 (465.4s) -> /root/autodl-tmp/tpam_repro/results/stage4/cub200_vgg16/raw_per_image/score_cam.csv
+  ==> [2026-12-22 21:30:07] [cub200/vgg16/P-CAM      ] AD=40.95 AI=16.10 Ins=52.53 Del= 4.47 Prop=70.58±1.54 (36.6s) -> /root/autodl-tmp/tpam_repro/results/stage4/cub200_vgg16/raw_per_image/p_cam.csv
+    [2026-12-22 21:31:38] [cub200/vgg16/PI-CAM] 400/2000 (90.9s)
+    [2026-12-22 21:33:06] [cub200/vgg16/PI-CAM] 800/2000 (179.5s)
+    [2026-12-22 21:34:35] [cub200/vgg16/PI-CAM] 1200/2000 (268.5s)

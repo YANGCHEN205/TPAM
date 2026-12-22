@@ -1,0 +1,20 @@
+
+=== Stage 4 CAM Evaluation: cub200 | vgg16 (11 methods, N=2000) ===
+  ==> SKIP cub200/vgg16/CAM: AD=55.58 AI=9.65 Ins=47.76 Del=5.22
+  ==> SKIP cub200/vgg16/Grad-CAM: AD=38.60 AI=17.75 Ins=51.30 Del=4.36
+  ==> SKIP cub200/vgg16/Grad-CAM++: AD=36.16 AI=18.15 Ins=49.28 Del=4.96
+  ==> SKIP cub200/vgg16/XGrad-CAM: AD=39.50 AI=17.40 Ins=51.57 Del=4.36
+  ==> SKIP cub200/vgg16/SGrad-CAM++: AD=37.05 AI=18.20 Ins=49.42 Del=4.96
+  ==> SKIP cub200/vgg16/Layer-CAM: AD=38.64 AI=16.15 Ins=51.37 Del=4.91
+  ==> SKIP cub200/vgg16/Score-CAM: AD=35.77 AI=18.35 Ins=48.62 Del=5.10
+  ==> SKIP cub200/vgg16/P-CAM: AD=40.95 AI=16.10 Ins=52.53 Del=4.47
+    [2026-12-22 22:30:24] [cub200/vgg16/PI-CAM] 400/2000 (243.8s)
+    [2026-12-22 22:34:22] [cub200/vgg16/PI-CAM] 800/2000 (481.6s)
+    [2026-12-22 22:38:28] [cub200/vgg16/PI-CAM] 1200/2000 (727.5s)
+    [2026-12-22 22:42:21] [cub200/vgg16/PI-CAM] 1600/2000 (960.6s)
+    [2026-12-22 22:46:15] [cub200/vgg16/PI-CAM] 2000/2000 (1194.6s)
+  ==> [2026-12-22 22:46:15] [cub200/vgg16/PI-CAM     ] AD=45.53 AI=13.55 Ins=50.67 Del= 4.81 Prop=73.93±1.45 (1194.6s) -> /root/autodl-tmp/tpam_repro/results/stage4/cub200_vgg16/raw_per_image/pi_cam.csv
+  ==> [2026-12-22 22:48:13] [cub200/vgg16/FullGrad   ] AD=51.12 AI=11.90 Ins=41.31 Del= 4.22 Prop=59.79±1.38 (118.1s) -> /root/autodl-tmp/tpam_repro/results/stage4/cub200_vgg16/raw_per_image/fullgrad.csv
+  ==> [2026-12-22 22:50:07] [cub200/vgg16/Adapted LRP] AD=97.91 AI= 0.10 Ins=18.55 Del= 3.44 Prop=78.28±2.32 (114.1s) -> /root/autodl-tmp/tpam_repro/results/stage4/cub200_vgg16/raw_per_image/adapted_lrp.csv
+
+=== STAGE 4 (cub200_vgg16) DONE ===

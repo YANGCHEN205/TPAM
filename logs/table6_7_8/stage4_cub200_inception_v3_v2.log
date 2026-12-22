@@ -1,0 +1,18 @@
+
+=== Stage 4 CAM Evaluation: cub200 | inception_v3 (9 methods, N=2000) ===
+  ==> SKIP cub200/inception_v3/CAM: AD=55.04 AI=20.10 Ins=52.40 Del=6.05
+  ==> SKIP cub200/inception_v3/Grad-CAM: AD=39.27 AI=27.65 Ins=56.76 Del=4.56
+  ==> SKIP cub200/inception_v3/Grad-CAM++: AD=39.07 AI=26.70 Ins=55.55 Del=4.84
+  ==> SKIP cub200/inception_v3/XGrad-CAM: AD=39.34 AI=27.50 Ins=56.67 Del=4.53
+  ==> SKIP cub200/inception_v3/SGrad-CAM++: AD=39.02 AI=26.75 Ins=55.46 Del=4.80
+  ==> SKIP cub200/inception_v3/Layer-CAM: AD=39.12 AI=26.40 Ins=55.99 Del=4.79
+    [2026-12-22 23:10:13] [cub200/inception_v3/FUSED Score+PI] 400/2000 (224.0s)
+    [2026-12-22 23:12:57] [cub200/inception_v3/FUSED Score+PI] 800/2000 (387.5s)
+    [2026-12-22 23:15:41] [cub200/inception_v3/FUSED Score+PI] 1200/2000 (551.1s)
+    [2026-12-22 23:18:24] [cub200/inception_v3/FUSED Score+PI] 1600/2000 (714.8s)
+    [2026-12-22 23:21:08] [cub200/inception_v3/FUSED Score+PI] 2000/2000 (878.5s)
+  ==> [2026-12-22 23:21:08] [cub200/inception_v3/Score-CAM  ] AD=36.20 AI=29.25 Ins=55.51 Del= 4.93 Prop=67.79±0.85 (878.6s) -> /root/autodl-tmp/tpam_repro/results/stage4/cub200_inception_v3/raw_per_image/score_cam.csv
+  ==> [2026-12-22 23:21:08] [cub200/inception_v3/PI-CAM     ] AD=39.57 AI=26.80 Ins=55.81 Del= 4.87 Prop=65.24±0.85 (878.6s) -> /root/autodl-tmp/tpam_repro/results/stage4/cub200_inception_v3/raw_per_image/pi_cam.csv
+  ==> [2026-12-22 23:22:06] [cub200/inception_v3/P-CAM      ] AD=40.17 AI=26.70 Ins=57.02 Del= 4.51 Prop=68.19±1.39 (57.5s) -> /root/autodl-tmp/tpam_repro/results/stage4/cub200_inception_v3/raw_per_image/p_cam.csv
+
+=== STAGE 4 (cub200_inception_v3) DONE ===

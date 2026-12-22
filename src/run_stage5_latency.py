@@ -9,6 +9,7 @@ import numpy as np
 import torch
 
 from cam_methods import (
+    get_zero_norm,
     cam_baseline,
     grad_cam,
     grad_cam_pp,
@@ -111,9 +112,10 @@ def main():
         for idx in idx_mini:
             samples.append(("mini_imagenet", int(idx), ds_mini[int(idx)][0]))
 
+        zero_norm = get_zero_norm(device)
         with torch.no_grad():
-            base_feat_cub = clf_cub.backbone(torch.ones((1, 3, sz, sz), device=device))
-            base_feat_mini = clf_mini.backbone(torch.ones((1, 3, sz, sz), device=device))
+            base_feat_cub = clf_cub.backbone(zero_norm.expand(1, 3, sz, sz))
+            base_feat_mini = clf_mini.backbone(zero_norm.expand(1, 3, sz, sz))
 
         results["table11"].setdefault(bb_name, {})
 

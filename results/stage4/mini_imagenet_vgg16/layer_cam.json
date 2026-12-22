@@ -2,34 +2,34 @@
   "dataset": "mini_imagenet",
   "backbone": "vgg16",
   "method": "Layer-CAM",
-  "norm_convention": "ReLU_before_minmax_01",
+  "norm_convention": "std_relu_pixel01_black_mask_official_scorecam_completeness_picam",
   "n_images": 2000,
   "tpam_acc": 88.88333333333334,
-  "wall_sec": 188.5,
+  "wall_sec": 17.8,
   "raw_csv": "results/stage4/mini_imagenet_vgg16/raw_per_image/layer_cam.csv",
-  "timestamp": "2026-12-22T10:03:28",
+  "timestamp": "2026-12-22T23:24:37",
   "AD": {
-    "mean": 12.2932,
-    "sd_5fold": 2.9376,
-    "se": 0.6103,
+    "mean": 12.7441,
+    "sd_5fold": 3.0609,
+    "se": 0.6183,
     "n": 2000
   },
   "AI": {
-    "mean": 13.05,
-    "sd_5fold": 3.0332,
-    "se": 0.7534,
+    "mean": 11.45,
+    "sd_5fold": 2.9443,
+    "se": 0.7122,
     "n": 2000
   },
   "Ins": {
-    "mean": 73.5388,
-    "sd_5fold": 6.038,
-    "se": 0.5284,
+    "mean": 70.4487,
+    "sd_5fold": 6.4013,
+    "se": 0.5414,
     "n": 2000
   },
   "Del": {
-    "mean": 20.138,
-    "sd_5fold": 2.5502,
-    "se": 0.3668,
+    "mean": 16.4183,
+    "sd_5fold": 2.6393,
+    "se": 0.3265,
     "n": 2000
   }
 }

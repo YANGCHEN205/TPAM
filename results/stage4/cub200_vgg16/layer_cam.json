@@ -2,34 +2,34 @@
   "dataset": "cub200",
   "backbone": "vgg16",
   "method": "Layer-CAM",
-  "norm_convention": "ReLU_before_minmax_01",
+  "norm_convention": "std_relu_pixel01_black_mask_official_scorecam_completeness_picam",
   "n_images": 2000,
   "tpam_acc": 60.32102174663445,
-  "wall_sec": 189.0,
+  "wall_sec": 40.2,
   "raw_csv": "results/stage4/cub200_vgg16/raw_per_image/layer_cam.csv",
-  "timestamp": "2026-12-22T10:03:16",
+  "timestamp": "2026-12-22T21:21:45",
   "AD": {
-    "mean": 40.2633,
-    "sd_5fold": 4.7039,
-    "se": 0.9278,
+    "mean": 38.6366,
+    "sd_5fold": 4.0246,
+    "se": 0.9176,
     "n": 2000
   },
   "AI": {
-    "mean": 16.35,
-    "sd_5fold": 2.0736,
-    "se": 0.8272,
+    "mean": 16.15,
+    "sd_5fold": 1.7011,
+    "se": 0.8231,
     "n": 2000
   },
   "Ins": {
-    "mean": 58.7163,
-    "sd_5fold": 3.2471,
-    "se": 0.6355,
+    "mean": 51.3719,
+    "sd_5fold": 2.9181,
+    "se": 0.6704,
     "n": 2000
   },
   "Del": {
-    "mean": 5.9343,
-    "sd_5fold": 0.5248,
-    "se": 0.1642,
+    "mean": 4.9111,
+    "sd_5fold": 1.036,
+    "se": 0.15,
     "n": 2000
   },
   "Proportion": {

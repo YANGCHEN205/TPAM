@@ -1,0 +1,69 @@
+=== Stage 5 Table 11 Latency Benchmark on NVIDIA RTX PRO 6000 Blackwell Server Edition (PyTorch 2.8.0+cu128, CUDA 12.8, methods=['CAM', 'Grad-CAM', 'Grad-CAM++', 'XGrad-CAM', 'SGrad-CAM++', 'Layer-CAM', 'Score-CAM', 'P-CAM', 'PI-CAM']) ===
+
+--- Backbone: convnext_t ---
+  [convnext_t     | CAM        ]    0.18 ±   0.00 ms (CV= 2.46%, med=  0.18 ms)
+  [convnext_t     | Grad-CAM   ]    2.05 ±   0.18 ms (CV= 8.94%, med=  2.11 ms)
+  [convnext_t     | Grad-CAM++ ]    2.20 ±   0.34 ms (CV=15.56%, med=  2.23 ms)
+  [convnext_t     | XGrad-CAM  ]    2.13 ±   0.24 ms (CV=11.18%, med=  2.18 ms)
+  [convnext_t     | SGrad-CAM++]   49.34 ±   5.30 ms (CV=10.75%, med= 51.23 ms)
+  [convnext_t     | Layer-CAM  ]    2.04 ±   0.13 ms (CV= 6.23%, med=  2.10 ms)
+  [convnext_t     | Score-CAM  ]  114.98 ±   0.11 ms (CV= 0.09%, med=114.96 ms)
+  [convnext_t     | P-CAM      ]    0.59 ±   0.01 ms (CV= 1.46%, med=  0.59 ms)
+  [convnext_t     | PI-CAM     ]  116.82 ±   0.15 ms (CV= 0.13%, med=116.83 ms)
+
+--- Backbone: convnext_s ---
+  [convnext_s     | CAM        ]    0.18 ±   0.00 ms (CV= 2.37%, med=  0.18 ms)
+  [convnext_s     | Grad-CAM   ]    1.96 ±   0.19 ms (CV= 9.49%, med=  1.93 ms)
+  [convnext_s     | Grad-CAM++ ]    2.04 ±   0.26 ms (CV=12.63%, med=  2.00 ms)
+  [convnext_s     | XGrad-CAM  ]    2.00 ±   0.24 ms (CV=11.91%, med=  1.95 ms)
+  [convnext_s     | SGrad-CAM++]   65.70 ±   3.35 ms (CV= 5.11%, med= 65.28 ms)
+  [convnext_s     | Layer-CAM  ]    1.80 ±   0.35 ms (CV=19.67%, med=  1.90 ms)
+  [convnext_s     | Score-CAM  ]  166.96 ±   0.03 ms (CV= 0.02%, med=166.96 ms)
+  [convnext_s     | P-CAM      ]    0.59 ±   0.01 ms (CV= 1.18%, med=  0.59 ms)
+  [convnext_s     | PI-CAM     ]  169.00 ±   0.18 ms (CV= 0.11%, med=168.99 ms)
+
+--- Backbone: mobilenet_v2 ---
+  [mobilenet_v2   | CAM        ]    0.18 ±   0.00 ms (CV= 2.55%, med=  0.18 ms)
+  [mobilenet_v2   | Grad-CAM   ]    2.43 ±   0.05 ms (CV= 2.08%, med=  2.42 ms)
+  [mobilenet_v2   | Grad-CAM++ ]    2.62 ±   0.03 ms (CV= 1.00%, med=  2.62 ms)
+  [mobilenet_v2   | XGrad-CAM  ]    2.53 ±   0.23 ms (CV= 8.96%, med=  2.50 ms)
+  [mobilenet_v2   | SGrad-CAM++]   57.04 ±   7.74 ms (CV=13.57%, med= 58.72 ms)
+  [mobilenet_v2   | Layer-CAM  ]    2.47 ±   0.08 ms (CV= 3.30%, med=  2.46 ms)
+  [mobilenet_v2   | Score-CAM  ]   85.61 ±   0.19 ms (CV= 0.22%, med= 85.55 ms)
+  [mobilenet_v2   | P-CAM      ]    0.59 ±   0.02 ms (CV= 3.81%, med=  0.58 ms)
+  [mobilenet_v2   | PI-CAM     ]   90.22 ±   0.26 ms (CV= 0.29%, med= 90.20 ms)
+
+--- Backbone: mobilenet_v3_l ---
+  [mobilenet_v3_l | CAM        ]    0.18 ±   0.00 ms (CV= 2.14%, med=  0.18 ms)
+  [mobilenet_v3_l | Grad-CAM   ]    2.47 ±   0.25 ms (CV=10.12%, med=  2.45 ms)
+  [mobilenet_v3_l | Grad-CAM++ ]    2.55 ±   0.09 ms (CV= 3.68%, med=  2.57 ms)
+  [mobilenet_v3_l | XGrad-CAM  ]    2.48 ±   0.08 ms (CV= 3.11%, med=  2.49 ms)
+  [mobilenet_v3_l | SGrad-CAM++]   61.52 ±   3.37 ms (CV= 5.47%, med= 61.87 ms)
+  [mobilenet_v3_l | Layer-CAM  ]    2.41 ±   0.20 ms (CV= 8.18%, med=  2.44 ms)
+  [mobilenet_v3_l | Score-CAM  ]   44.82 ±   0.11 ms (CV= 0.25%, med= 44.79 ms)
+  [mobilenet_v3_l | P-CAM      ]    0.59 ±   0.01 ms (CV= 1.23%, med=  0.59 ms)
+  [mobilenet_v3_l | PI-CAM     ]   47.37 ±   0.32 ms (CV= 0.68%, med= 47.47 ms)
+
+--- Backbone: inception_v3 ---
+  [inception_v3   | CAM        ]    0.20 ±   0.01 ms (CV= 2.84%, med=  0.20 ms)
+  [inception_v3   | Grad-CAM   ]    2.23 ±   0.20 ms (CV= 9.14%, med=  2.21 ms)
+  [inception_v3   | Grad-CAM++ ]    2.28 ±   0.01 ms (CV= 0.62%, med=  2.28 ms)
+  [inception_v3   | XGrad-CAM  ]    2.38 ±   0.50 ms (CV=21.15%, med=  2.25 ms)
+  [inception_v3   | SGrad-CAM++]   77.29 ±   1.51 ms (CV= 1.95%, med= 76.71 ms)
+  [inception_v3   | Layer-CAM  ]    2.27 ±   0.35 ms (CV=15.44%, med=  2.20 ms)
+  [inception_v3   | Score-CAM  ]  406.50 ±   0.12 ms (CV= 0.03%, med=406.50 ms)
+  [inception_v3   | P-CAM      ]    0.63 ±   0.13 ms (CV=20.88%, med=  0.62 ms)
+  [inception_v3   | PI-CAM     ]  418.53 ±   0.79 ms (CV= 0.19%, med=418.56 ms)
+
+--- Backbone: vgg16 ---
+  [vgg16          | CAM        ]    0.17 ±   0.01 ms (CV= 3.39%, med=  0.17 ms)
+  [vgg16          | Grad-CAM   ]    3.01 ±   0.41 ms (CV=13.70%, med=  3.02 ms)
+  [vgg16          | Grad-CAM++ ]    3.28 ±   0.57 ms (CV=17.30%, med=  3.20 ms)
+  [vgg16          | XGrad-CAM  ]    2.92 ±   0.41 ms (CV=14.05%, med=  2.98 ms)
+  [vgg16          | SGrad-CAM++]   51.79 ±   1.59 ms (CV= 3.07%, med= 51.68 ms)
+  [vgg16          | Layer-CAM  ]    3.36 ±   0.19 ms (CV= 5.70%, med=  3.30 ms)
+  [vgg16          | Score-CAM  ]  150.81 ±   0.04 ms (CV= 0.03%, med=150.81 ms)
+  [vgg16          | P-CAM      ]    0.59 ±   0.01 ms (CV= 1.59%, med=  0.58 ms)
+  [vgg16          | PI-CAM     ]  152.01 ±   0.30 ms (CV= 0.20%, med=151.98 ms)
+
+=== STAGE 5 LATENCY BENCHMARK ALL DONE ===

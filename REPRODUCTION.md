@@ -23,7 +23,7 @@ This repository provides the complete, self-contained PyTorch codebase and full 
 The repository is organized by experimental stage so every table and figure in the manuscript can be verified and reproduced directly:
 
 ```text
-TPAM_IJCV_Repro_Release/
+TPAM/
 ├── README.md                       # Repository overview & reproduction guide
 ├── REPRODUCTION.md                 # Step-by-step reproduction instructions
 ├── RELEASE_MANIFEST.json           # File manifest & checksums for scripts, logs, and figures
@@ -44,14 +44,14 @@ TPAM_IJCV_Repro_Release/
 │   ├── rerender_cam_figures.py     # Springer-IJCV publication-quality rendering for Fig. 10, Fig. 11 & Table 7 figure
 │   ├── run_table9_table10.py       # Table 9 (12 backbone pairs × 10 seeds) & Table 10 (Shared vs. Class-specific × 10 seeds)
 │   ├── run_stage5_latency.py       # Table 11 exclusive-GPU CUDA-event latency benchmark (6 backbones × 9 CAMs × 200 images)
-├── logs/                           # 31 execution logs organized by table
-│   ├── table2/                     # 4 logs covering all 60 Table 2 cells
+├── logs/                           # 32 execution logs organized by table
+│   ├── table2/                     # 5 logs covering all 60 Table 2 cells
 │   ├── table3/                     # 16 logs covering all 55 core models + 5 BB* CNN references
 │   ├── table4_5/                   # 1 log covering Tables 4 & 5
 │   ├── stage3_heads/               # 1 log covering 13 vision head full test-set prediction exports
-│   ├── table6_7_8/                 # 4 logs covering all 38 CAM and pixel-attribution evaluations
+│   ├── table6_7_8/                 # 5 logs covering all 38 CAM and pixel-attribution evaluations
 │   ├── table9_10/                  # 3 logs covering all 12 Table 9 backbone pairs + Table 10
-│   ├── table11/                    # 2 logs covering exclusive-GPU latency measurements
+│   ├── table11/                    # 1 log covering exclusive-GPU latency measurements across all 6 backbones
 ├── results/                        # Complete JSON summaries + per-run/per-image raw CSVs
 │   ├── RESULTS_SUMMARY.md          # Complete 11-table numerical summary
 │   ├── table2/{mnist,cifar10}/     # 60 JSONs + 60 raw/*_seeds.csv + 60 raw/*_epochs.csv
@@ -90,12 +90,11 @@ python src/prepare_vision_assets.py
   - **Mini-ImageNet**: Official 100-class subset (`48,000 / 12,000`, mapped via `src/mini_imagenet_synsets.json`).
 
 ### Step 1: Table 2 — Initialization Scheme Ablation (60 Cells × 10 Seeds)
-Implements exact Section 3.2.1 Eq. (9) Poly-mean initialization ($\sigma = Q \cdot k \cdot \sqrt{1 / M_k}$, with $Q = 0.5$ and $M_k$ equal to the total parameter count of the $k$-th order factor tensor) against Xavier uniform, Orthogonal, Kaiming normal, and Kaiming uniform under Section 5.1.1 protocol (no data augmentation, Adam `lr=1e-3`, no gradient clipping, differentiable SPAM orthogonality regularization $\beta = 0.05$).
+Implements exact Section 3.2.1 Eq. (9) Poly-mean initialization ($\sigma = Q \cdot k \cdot \sqrt{1 / M_k}$, with $Q = 1.0$ and $M_k$ equal to the total parameter count of the $k$-th order factor tensor) against Xavier uniform, Orthogonal, Kaiming normal, and Kaiming uniform under the augmentation-free standardized-input protocol of Section 5.1.1 (MNIST standardized with mean `0.1307`, std `0.3081`; CIFAR-10 ImageNet channel normalization; Adam `lr=1e-3`, `bs=1024`, CosineAnnealingLR, no gradient clipping, pure Eq. (4) SPAM).
 ```bash
-python src/run_table2_init_ablation.py --dataset mnist --models spam ttpam --orders 2 4 --seeds 10
-python src/run_table2_init_ablation.py --dataset mnist --models pttpam --orders 2 4 --seeds 10
 python src/run_table2_init_ablation.py --dataset cifar10 --models spam ttpam --orders 2 4 --seeds 10
 python src/run_table2_init_ablation.py --dataset cifar10 --models pttpam --orders 2 4 --seeds 10
+python src/run_table2_init_ablation.py --dataset mnist --models spam ttpam pttpam --orders 2 4 --seeds 10
 ```
 
 ### Step 2: Table 3 — Main Benchmarks (55 Core Models + 5 Dataset-Specific `BB*` CNNs × 10 Seeds)
@@ -128,7 +127,7 @@ python src/dump_stage3_raw_preds.py
 ```
 
 ### Step 5: Tables 6, 7, 8 & Qualitative CAM Figures (Fig. 10, Fig. 11, Table 7 Companion Figure)
-Both `P-CAM` and `PI-CAM` apply `F.relu(s)` to raw polynomial attribution maps *prior* to `[0, 1]` spatial upsampling normalization (consistent with all CAM baselines). `Adapted LRP` implements the exact Euler-conserving $z^B$-rule across VGG-16 (`12.9125 -> 12.9125` 4-decimal layerwise conservation verified).
+All masked-input evaluations (AD, AI, Ins, Del, Score-CAM, and PI-CAM) apply masks in `[0, 1]` RGB pixel space prior to ImageNet normalization (`x * mask + zero_norm * (1 - mask)`), with the all-black `[0, 0, 0]` baseline for PI-CAM and Eq. (12) completeness gating (`ReLU(sum_{h,w} diff)`). `Score-CAM` uses official Wang et al. (CVPRW 2020) post-softmax target probability weighting. Both `P-CAM` and `PI-CAM` apply `F.relu(s)` to raw polynomial attribution maps *prior* to `[0, 1]` spatial upsampling normalization (consistent with all CAM baselines). `Adapted LRP` implements the exact Euler-conserving $z^B$-rule across VGG-16 (`12.9125 -> 12.9125` 4-decimal layerwise conservation verified).
 ```bash
 python src/run_stage4_cam_eval.py --setting cub200_vgg16 --n_images 2000
 python src/run_stage4_cam_eval.py --setting mini_imagenet_vgg16 --n_images 2000
@@ -154,25 +153,33 @@ python src/run_stage5_latency.py --n_per_ds 100 --warmup 10
 
 ## 4. Complete Reproduced Results Summary
 
-### Table 2: Initialization Ablation (10 Independent Seeds, `mean ± SD (best)`)
+### Table 2: Initialization Ablation (10 Independent Seeds, `mean ± SD (best)`, `Q = 1.0`, Standardized Inputs)
 
 | Model | Init | CIFAR-10 O2 | CIFAR-10 O4 | MNIST O2 | MNIST O4 |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| SPAM | Xavier | **54.03±0.29** (54.33) | 52.14±0.38 (52.69) | **98.32±0.05** (98.42) | 98.45±0.08 (98.65) |
-| SPAM | Orthogonal | 53.81±0.33 (54.46) | 52.76±0.40 (53.36) | 98.28±0.06 (98.35) | **98.47±0.07** (98.54) |
-| SPAM | Kaiming normal | 53.97±0.37 (54.47) | 52.13±0.54 (52.88) | 98.30±0.05 (98.41) | **98.47±0.05** (98.57) |
-| SPAM | Kaiming uniform | 53.79±0.37 (54.56) | 53.09±0.39 (53.72) | 98.30±0.05 (98.36) | 98.46±0.07 (98.62) |
-| SPAM | **Poly-mean** | 53.82±0.37 (54.22) | **53.66±0.44** (54.22) | 98.29±0.06 (98.36) | 98.43±0.04 (98.50) |
-| T-TPAM | Xavier | 53.14±0.29 (53.56) | **53.66±0.29** (54.15) | 98.17±0.06 (98.27) | 98.43±0.06 (98.51) |
-| T-TPAM | Orthogonal | 52.87±0.32 (53.31) | 52.73±0.55 (53.90) | **98.23±0.05** (98.31) | **98.44±0.06** (98.54) |
-| T-TPAM | Kaiming normal | **53.20±0.41** (53.85) | 52.05±0.39 (52.68) | 98.22±0.10 (98.38) | 98.43±0.06 (98.56) |
-| T-TPAM | Kaiming uniform | 53.17±0.19 (53.46) | 53.32±0.36 (54.03) | 98.18±0.04 (98.25) | 98.42±0.04 (98.48) |
-| T-TPAM | **Poly-mean** | 53.17±0.27 (53.65) | **53.66±0.49** (**54.35**) | 98.15±0.06 (98.27) | 98.33±0.08 (98.47) |
-| PT-TPAM | Xavier | 58.62±0.23 (59.05) | **60.33±0.23** (60.62) | 98.54±0.04 (98.58) | 98.81±0.05 (98.90) |
-| PT-TPAM | Orthogonal | 58.38±0.20 (58.67) | 58.51±0.34 (58.89) | 98.60±0.03 (98.68) | 98.73±0.04 (98.79) |
-| PT-TPAM | Kaiming normal | 57.94±0.27 (58.40) | 57.16±0.25 (57.46) | 98.58±0.04 (98.63) | 98.57±0.06 (98.67) |
-| PT-TPAM | Kaiming uniform | **58.77±0.29** (59.25) | 59.32±0.29 (59.89) | **98.61±0.05** (98.69) | 98.78±0.08 (98.93) |
-| PT-TPAM | **Poly-mean** | 58.58±0.26 (59.07) | 59.97±0.22 (60.28) | 98.58±0.03 (98.62) | **98.82±0.05** (98.89) |
+| SPAM | Xavier | 52.94±0.32 (53.49) | 52.12±0.40 (52.72) | 98.34±0.09 (98.48) | 98.32±0.09 (98.47) |
+| SPAM | Orthogonal | 53.26±0.30 (53.80) | 52.48±0.53 (53.21) | 98.30±0.10 (98.45) | 98.44±0.07 (98.57) |
+| SPAM | Kaiming normal | 53.01±0.34 (53.83) | 51.79±0.28 (52.14) | 98.33±0.09 (98.43) | 98.28±0.08 (98.37) |
+| SPAM | Kaiming uniform | 53.42±0.33 (53.99) | 53.32±0.28 (53.73) | 98.32±0.05 (98.41) | 98.49±0.05 (98.57) |
+| SPAM | **Poly-mean** | 53.21±0.35 (53.80) | 53.57±0.37 (54.07) | 98.29±0.06 (98.42) | 98.47±0.04 (98.52) |
+| T-TPAM | Xavier | 53.20±0.31 (53.75) | 53.84±0.56 (55.06) | 98.28±0.05 (98.36) | 98.51±0.08 (98.68) |
+| T-TPAM | Orthogonal | 53.25±0.33 (53.63) | 52.57±0.37 (53.07) | 98.32±0.09 (98.44) | 98.41±0.12 (98.67) |
+| T-TPAM | Kaiming normal | 53.14±0.31 (53.59) | 51.80±0.52 (52.69) | 98.30±0.10 (98.47) | 98.22±0.10 (98.37) |
+| T-TPAM | Kaiming uniform | 53.13±0.38 (53.68) | 53.25±0.32 (54.02) | 98.28±0.05 (98.35) | 98.50±0.06 (98.60) |
+| T-TPAM | **Poly-mean** | 53.33±0.27 (53.87) | 53.62±0.44 (54.21) | 98.31±0.06 (98.41) | 98.50±0.07 (98.57) |
+| PT-TPAM | Xavier | 58.56±0.28 (59.15) | 60.45±0.29 (60.90) | 98.61±0.06 (98.72) | 98.78±0.06 (98.86) |
+| PT-TPAM | Orthogonal | 58.22±0.19 (58.49) | 58.20±0.31 (58.77) | 98.63±0.02 (98.66) | 98.61±0.06 (98.68) |
+| PT-TPAM | Kaiming normal | 57.85±0.23 (58.22) | 56.46±0.42 (57.05) | 98.44±0.04 (98.48) | 98.29±0.10 (98.41) |
+| PT-TPAM | Kaiming uniform | 58.61±0.31 (59.01) | 59.27±0.36 (59.88) | 98.62±0.03 (98.66) | 98.58±0.06 (98.67) |
+| PT-TPAM | **Poly-mean** | 58.62±0.20 (58.89) | 59.59±0.29 (60.21) | 98.60±0.03 (98.65) | 98.71±0.06 (98.78) |
+
+| Summary (All 12 Settings) | CIFAR-10 Avg. Rank↓ | MNIST Avg. Rank↓ | Top-2 Count↑ | Overall Avg. Rank↓ |
+| :--- | :---: | :---: | :---: | :---: |
+| Xavier | 2.83 | 2.33 | 5 / 12 | 2.58 |
+| Orthogonal | 3.17 | 2.67 | 4 / 12 | 2.92 |
+| Kaiming normal | 4.67 | 4.17 | 1 / 12 | 4.42 |
+| Kaiming uniform | 2.67 | 2.67 | 6 / 12 | 2.67 |
+| **Poly-mean** | **1.67** | 2.83 | **9 / 12** | **2.25** |
 
 ### Table 3: Main Benchmark Comparison (10 Independent Seeds, `Acc ± SD (Params)`)
 
@@ -209,12 +216,14 @@ python src/run_stage5_latency.py --n_per_ds 100 --warmup 10
 | **T-TPAM** | **0.01467±0.00509** | 0.01460±0.00573 | **0.01635** | 0.01699 |
 | **V-TPAM** | 0.01532±0.00597 | **0.01396±0.00692** | 0.01725 | **0.01591** |
 
-### Tables 6, 7 & 8: CAM Faithfulness, Pixel-Attribution Baselines, and Localization Proportion (`N = 2000`, %)
+### Tables 6, 7 & 8: CAM Faithfulness, Pixel-Attribution Baselines, and Localization Proportion (`N = 2000`, %, Standard `[0, 1]` Pixel-Space Black Masking)
 
-Complete 9-method × 4-setting breakdown is available in `results/RESULTS_SUMMARY.md` and `results/stage4/`. Key highlights:
-- **CUB-200 / VGG-16 (Tables 6–8)**: **P-CAM** achieves **#1 Insertion (`60.89 ± 3.06%`)**, **tied #1 Localization Proportion (`70.58 ± 1.54%`)**, `Del = 5.40 ± 0.70%`, outperforming FullGrad (`Ins 53.70%`, `AD 48.56%`) and Adapted LRP (`Ins 33.60%`, `AD 96.42%`); **PI-CAM** achieves `Prop = 69.83 ± 2.29%` (outperforming all 6 gradient/CAM baselines).
-- **CUB-200 / Inception-V3 (Tables 6 & 8)**: **P-CAM** achieves **#1 Insertion (`63.66 ± 3.36%`)**, **#1 Deletion (`5.43 ± 0.91%`)**, and `Prop = 68.19 ± 1.39%`; **PI-CAM** achieves `Prop = 64.36 ± 1.41%` (+6.01 pp over Score-CAM `58.35%`).
-- **Mini-ImageNet / VGG-16 & Inception-V3 (Table 6)**: **P-CAM** achieves **#1 Deletion** on both backbones (**`18.37 ± 1.93%`** on VGG-16; **`26.46 ± 2.24%`** on Inception-V3) with top-tier Insertion (`75.59%` and `81.09%`).
+Complete 9-method × 4-setting breakdown (including 5-fold SDs) is available in `results/RESULTS_SUMMARY.md` and `results/stage4/`. Key highlights:
+- **CUB-200 / VGG-16 (Tables 6, 7 & 8)**:
+  - **P-CAM** achieves **#1 Insertion (`52.53 ± 2.67%`)**, `Del = 4.47 ± 1.05%` (#3), `AD = 40.95 ± 3.34%`, `AI = 16.10 ± 1.68%`, and **#2 Localization Proportion (`70.58 ± 1.54%`, `+1.86 pp` above all baselines)**; in Table 7, **P-CAM ranks #1** across AD, AI, and Ins (`+11.22 pp` Ins over FullGrad `41.31%`, `+33.98 pp` Ins over Adapted LRP `18.55%`).
+  - **PI-CAM** achieves **#1 Localization Proportion (`73.93 ± 1.45%`, `+5.21 pp` above Layer-CAM `68.72%`, `+9.16 pp` above official Score-CAM `64.77%`)**, and in Table 7 **ranks #2 across all three of AD (`45.53%`), AI (`13.55%`), and Ins (`50.67%`, `+9.36 pp` over FullGrad)**.
+- **CUB-200 / Inception-V3 (Tables 6 & 8)**: **P-CAM** achieves **#1 Insertion (`57.02 ± 3.74%`)**, **#1 Deletion (`4.51 ± 0.90%`)**, and tied #3 `Prop = 68.19 ± 1.39%` (exceeding Score-CAM `67.79%` and Layer-CAM `66.76%`).
+- **Mini-ImageNet / VGG-16 & Inception-V3 (Table 6)**: **P-CAM** achieves **#1 Deletion** on both backbones (**`14.97 ± 2.13%`** on VGG-16; **`21.51 ± 2.09%`** on Inception-V3); **PI-CAM** ranks **#2 Insertion** on VGG-16 (**`72.45 ± 1.24%`**, `+3.17 pp` over Score-CAM `69.28%`) and **#3 Insertion** on Inception-V3 (**`78.13 ± 1.72%`**).
 
 ### Table 9: Frozen-Backbone Linear vs. V-TPAM Heads (10 Independent Seeds)
 
@@ -244,15 +253,15 @@ Complete 9-method × 4-setting breakdown is available in `results/RESULTS_SUMMAR
 
 | Method | ConvNeXt-T | ConvNeXt-S | MobileNetV2 | MobileNetV3-L | Inception-V3 | VGG-16 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| CAM | 0.18±0.02 | 0.18±0.00 | 0.18±0.00 | 0.17±0.01 | 0.20±0.02 | 0.17±0.01 |
-| Grad-CAM | 2.09±0.37 | 1.92±0.17 | 2.53±0.13 | 2.50±0.08 | 2.28±0.11 | 2.84±0.37 |
-| Grad-CAM++ | 2.20±0.19 | 2.00±0.05 | 2.28±0.50 | 1.87±0.47 | 2.33±0.16 | 3.22±0.63 |
-| SGrad-CAM++ | 52.02±4.97 | 67.43±2.14 | 60.04±4.74 | 61.40±5.86 | 80.22±1.67 | 50.86±3.52 |
-| XGrad-CAM | 2.23±0.39 | 1.98±0.05 | 2.49±0.28 | 2.09±0.50 | 2.31±0.06 | 3.11±0.03 |
-| Layer-CAM | 2.18±0.20 | 1.94±0.05 | 2.41±0.49 | 2.57±0.34 | 2.28±0.21 | 3.20±0.58 |
-| Score-CAM | 115.92±0.25 | 170.07±0.13 | 84.59±0.21 | 45.36±0.42 | 401.50±0.14 | 150.69±0.05 |
-| **P-CAM** | **0.59±0.01** | **0.60±0.01** | **0.61±0.06** | **0.61±0.04** | **0.64±0.05** | **0.60±0.01** |
-| **PI-CAM** | 115.86±0.41 | 167.60±0.27 | 87.96±0.28 | 45.99±0.67 | 411.92±0.75 | 150.99±0.05 |
+| CAM | **0.18±0.00** | **0.18±0.00** | **0.18±0.00** | **0.18±0.00** | **0.20±0.01** | **0.17±0.01** |
+| Grad-CAM | 2.05±0.18 | 1.96±0.19 | 2.43±0.05 | 2.47±0.25 | 2.23±0.20 | 3.01±0.41 |
+| Grad-CAM++ | 2.20±0.34 | 2.04±0.26 | 2.62±0.03 | 2.55±0.09 | 2.28±0.01 | 3.28±0.57 |
+| SGrad-CAM++ | 49.34±5.30 | 65.70±3.35 | 57.04±7.74 | 61.52±3.37 | 77.29±1.51 | 51.79±1.59 |
+| XGrad-CAM | 2.13±0.24 | 2.00±0.24 | 2.53±0.23 | 2.48±0.08 | 2.38±0.50 | 2.92±0.41 |
+| Layer-CAM | 2.04±0.13 | 1.80±0.35 | 2.47±0.08 | 2.41±0.20 | 2.27±0.35 | 3.36±0.19 |
+| Score-CAM | 114.98±0.11 | 166.96±0.03 | 85.61±0.19 | 44.82±0.11 | 406.50±0.12 | 150.81±0.04 |
+| **P-CAM** | **0.59±0.01** | **0.59±0.01** | **0.59±0.02** | **0.59±0.01** | **0.63±0.13** | **0.59±0.01** |
+| **PI-CAM** | 116.82±0.15 | 169.00±0.18 | 90.22±0.26 | 47.37±0.32 | 418.53±0.79 | 152.01±0.30 |
 
 ---
 

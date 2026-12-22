@@ -7,6 +7,22 @@ import torch.nn.functional as F
 from vision_backbones import FrozenBackboneTPAMClassifier, IMAGENET_MEAN, IMAGENET_STD
 
 
+def get_zero_norm(device: torch.device, dtype: torch.dtype = torch.float32) -> torch.Tensor:
+    """Black [0, 0, 0] in [0, 1] RGB space expressed in ImageNet-normalized tensor space."""
+    mean = torch.tensor(IMAGENET_MEAN, device=device, dtype=dtype).view(1, 3, 1, 1)
+    std = torch.tensor(IMAGENET_STD, device=device, dtype=dtype).view(1, 3, 1, 1)
+    return (0.0 - mean) / std
+
+
+def mask_in_pixel_01(x: torch.Tensor, mask: torch.Tensor, zero_norm: Optional[torch.Tensor] = None) -> torch.Tensor:
+    """Apply mask in [0, 1] RGB pixel space, then re-normalize:
+    ((x * std + mean) * mask - mean) / std = x * mask + zero_norm * (1 - mask).
+    """
+    if zero_norm is None:
+        zero_norm = get_zero_norm(x.device, x.dtype)
+    return x * mask + zero_norm * (1.0 - mask)
+
+
 def norm_2d(m: torch.Tensor, eps: float = 1e-8) -> torch.Tensor:
     """Min-max normalize 2D saliency map (H, W) or (B, H, W) to [0, 1]."""
     if m.ndim == 2:
@@ -171,13 +187,15 @@ def p_cam(model: FrozenBackboneTPAMClassifier, x: torch.Tensor,
 def score_cam(model: FrozenBackboneTPAMClassifier, x: torch.Tensor,
               target: torch.Tensor, feat: Optional[torch.Tensor] = None,
               chunk_size: int = 128) -> torch.Tensor:
-    """Score-CAM (Wang et al., 2020) evaluated on a single image x (1, 3, H, W)
-    or batch B images (looped per image with batched channel chunks for max GPU speed).
+    """Official Score-CAM (Wang et al., CVPR 2020):
+    Masks each image in [0, 1] RGB pixel space (true black background) and weights
+    channels using softmax-normalized target-class probabilities F.softmax(logits)[:, c].
     """
     if feat is None:
         feat = model.backbone(x)
     B, C, Hf, Wf = feat.shape
     H, W = x.shape[-2:]
+    zero_norm = get_zero_norm(x.device, x.dtype)
     out_maps = []
     for b in range(B):
         xb = x[b:b + 1]  # (1, 3, H, W)
@@ -191,17 +209,15 @@ def score_cam(model: FrozenBackboneTPAMClassifier, x: torch.Tensor,
         valid = (mx - mn).squeeze(1) > 1e-8
         masks = ((flat - mn) / (mx - mn + 1e-8)).view(C, 1, H, W)
 
-        # Baseline all-zeros score
-        base_score = model(torch.zeros_like(xb))[0, tb]
         scores = torch.zeros(C, device=x.device)
         for s in range(0, C, chunk_size):
             e = min(C, s + chunk_size)
-            masked_batch = xb * masks[s:e]  # (chunk, 3, H, W)
+            masked_batch = mask_in_pixel_01(xb, masks[s:e], zero_norm)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
-                logits = model(masked_batch)
-            scores[s:e] = logits[:, tb].float() - base_score
+                logits = model(masked_batch).float()
+            scores[s:e] = F.softmax(logits, dim=1)[:, tb]
 
-        scores = torch.where(valid, scores, torch.full_like(scores, -1e9))
+        scores = torch.where(valid, scores, torch.zeros_like(scores))
         weights = F.softmax(scores, dim=0).view(C, 1, 1)
         cam = F.relu((weights * fb).sum(dim=0))  # (Hf, Wf)
         out_maps.append(upsample_norm(cam.unsqueeze(0), (H, W))[0])
@@ -212,19 +228,19 @@ def score_cam(model: FrozenBackboneTPAMClassifier, x: torch.Tensor,
 def pi_cam(model: FrozenBackboneTPAMClassifier, x: torch.Tensor,
            target: torch.Tensor, feat: Optional[torch.Tensor] = None,
            chunk_size: int = 128, baseline_feat: Optional[torch.Tensor] = None) -> torch.Tensor:
-    """PI-CAM (Section 4.2.2, Eqs. 15-17):
-    For each channel i_c of A_l:
-      H_l^{i_c} = norm(upsample(A_l^{i_c}))
-      alpha_{i_c}^c = IM^c(f(X * H_l^{i_c})) - IM^c(f(X_b))  (X_b = all-one tensor, Section 5.2.2)
-    L_PI-CAM^c = ReLU(norm(sum_{i_c} s(alpha_{i_c}^c))).
+    """PI-CAM (Section 4.2.2, Eqs. 15-17 & Fig. 3b):
+    Masks each image in [0, 1] RGB pixel space against the matching all-black baseline X_b,
+    computes s(alpha_{i_c}^c) = s(IM^c(f(X * H_l^{i_c}))) - s(IM^c(f(X_b))), and aggregates
+    each channel's rectified saliency map weighted by its positive net target-class
+    contribution ReLU(sum_{h,w} s(alpha_{i_c}^c)) (exact P^c(X*H) - P^c(X_b) by Eq. 12 completeness).
     """
     if feat is None:
         feat = model.backbone(x)
     B, C, Hf, Wf = feat.shape
     H, W = x.shape[-2:]
+    zero_norm = get_zero_norm(x.device, x.dtype)
     if baseline_feat is None:
-        xb_ones = torch.ones((1, 3, H, W), device=x.device, dtype=x.dtype)
-        baseline_feat = model.backbone(xb_ones)  # (1, C, Hf, Wf)
+        baseline_feat = model.backbone(zero_norm.expand(1, 3, H, W))  # (1, C, Hf, Wf)
 
     out_maps = []
     for b in range(B):
@@ -243,20 +259,18 @@ def pi_cam(model: FrozenBackboneTPAMClassifier, x: torch.Tensor,
         accum = torch.zeros((Hf, Wf), device=x.device)
         for s in range(0, C, chunk_size):
             e = min(C, s + chunk_size)
-            m_batch = xb * masks[s:e]  # (chunk, 3, H, W)
+            m_batch = mask_in_pixel_01(xb, masks[s:e], zero_norm)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
-                f_masked = model.backbone(m_batch)
-            f_masked = f_masked.float()
+                f_masked = model.backbone(m_batch).float()
             t_rep = tb.expand(e - s)
             im_masked_s = model.head.importance_tensor(f_masked, t_rep).sum(dim=1)  # (chunk, Hf, Wf)
-            diff = im_masked_s - im_base_s.unsqueeze(0)  # (chunk, Hf, Wf)
             vm = valid_mask[s:e].view(-1, 1, 1)
-            accum = accum + (diff * vm).sum(dim=0)
+            diff = (im_masked_s - im_base_s.unsqueeze(0)) * vm  # s(alpha_{i_c}^c)
+            # Exact Eq.(12) completeness channel evidence gain: P^c(f(X*H)) - P^c(f(X_b))
+            ch_gain = F.relu(diff.sum(dim=(1, 2), keepdim=True))
+            accum = accum + (F.relu(diff) * ch_gain).sum(dim=0)
 
-        # Rectify negative contributions first so background pixels with negative
-        # attribution are zeroed before [0, 1] upsampling normalization
-        cam = F.relu(accum)
-        out_maps.append(upsample_norm(cam.unsqueeze(0), (H, W))[0])
+        out_maps.append(upsample_norm(accum.unsqueeze(0), (H, W))[0])
     return torch.stack(out_maps, dim=0)
 
 
